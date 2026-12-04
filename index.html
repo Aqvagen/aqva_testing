@@ -3,16 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Паруса Нячанга — лоу-поли регата по бухте</title>
+<title>Паруса Нячанга — бухта, рыба и два судна</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --deep:#062033; --navy:#0a2e44; --sea:#0f6f8f;
-  --turq:#2fd4c4; --aqua:#8ff5e4; --sand:#f4d98c; --coral:#ff6b57;
-  --red:#da251d; --amber:#ffb020; --green:#3ddc84; --sky:#4cc3ff;
-  --ink:#eaf6f4; --dim:#9fc3c9; --danger:#ff4d5e;
-  --glass:rgba(8,32,50,.78); --line:rgba(47,212,196,.28);
+  --deep:#062033;--navy:#0a2e44;--sea:#0f6f8f;--turq:#2fd4c4;--aqua:#8ff5e4;--sand:#f4d98c;--coral:#ff6b57;
+  --red:#da251d;--amber:#ffb020;--green:#3ddc84;--sky:#4cc3ff;--mag:#b06bff;
+  --ink:#eaf6f4;--dim:#9fc3c9;--danger:#ff4d5e;--glass:rgba(8,32,50,.8);--line:rgba(47,212,196,.28);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:var(--deep)}
@@ -23,36 +21,34 @@ body{font-family:'Rubik',system-ui,sans-serif;color:var(--ink);-webkit-font-smoo
 ::-webkit-scrollbar-track{background:rgba(6,32,51,.6);border-radius:8px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--turq),var(--coral));border-radius:8px;border:2px solid rgba(6,32,51,.6)}
 *{scrollbar-width:thin;scrollbar-color:var(--turq) rgba(6,32,51,.6)}
-#vignette{position:fixed;inset:0;pointer-events:none;z-index:3;
-  background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(4,18,30,.38) 100%),linear-gradient(180deg,rgba(4,18,30,.28),transparent 18%)}
-#grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(4,18,30,.38) 100%),linear-gradient(180deg,rgba(4,18,30,.28),transparent 18%)}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;
-  padding:4px 10px;border-radius:20px;white-space:nowrap;background:var(--glass);border:1px solid var(--line);
-  backdrop-filter:blur(6px);font-size:12px;font-weight:500;color:var(--ink);transition:background .2s,border-color .2s;user-select:none}
+.lbl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;white-space:nowrap;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(6px);font-size:12px;font-weight:500;color:var(--ink);transition:background .2s,border-color .2s;user-select:none}
 .lbl:hover{background:rgba(15,111,143,.85);border-color:var(--turq)}
 .lbl .dot{width:7px;height:7px;border-radius:50%;background:var(--sand);box-shadow:0 0 8px var(--sand)}
 .lbl.done .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
 .lbl.done{border-color:rgba(61,220,132,.45)}
+.lbl.zone .dot{background:var(--sky);box-shadow:0 0 8px var(--sky)}
 .lbl .vn{color:var(--dim);font-size:10px}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;transition:opacity .6s}
-body.state-play #hud,body.state-victory #hud,body.state-help #hud{opacity:1}
-.chiprow{position:absolute;top:14px;left:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:60vw}
-.chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:13px;
-  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:13px;font-weight:500}
+body.state-play #hud,body.state-victory #hud,body.state-help #hud,body.state-collection #hud{opacity:1}
+.chiprow{position:absolute;top:14px;left:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:62vw}
+.chip{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:13px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:13px;font-weight:500}
 .chip svg{width:15px;height:15px;flex:none}
 .chip b{font-family:'Russo One';font-weight:400;font-size:14px;letter-spacing:.5px}
+.chip.click{cursor:pointer}.chip.click:hover{border-color:var(--turq)}
 .dots{display:flex;gap:4px}
 .dots i{width:8px;height:8px;border-radius:50%;background:rgba(159,195,201,.3);transition:all .3s}
 .dots i.on{background:var(--green);box-shadow:0 0 7px var(--green)}
-#wayChip{display:none;border-color:rgba(255,176,32,.5)}
-#wayChip.show{display:flex}
+#wayChip{display:none;border-color:rgba(255,176,32,.5)}#wayChip.show{display:flex}
 #wayCancel{pointer-events:auto;cursor:pointer;background:none;border:none;color:var(--dim);font-size:15px;line-height:1;padding:0 0 0 2px}
 #wayCancel:hover{color:var(--danger)}
+.vswitch{display:flex;gap:4px}
+.vbtn{border:1px solid var(--line);background:rgba(15,111,143,.15);color:var(--dim);border-radius:9px;padding:3px 8px;font-size:12px;cursor:pointer;font-family:'Rubik'}
+.vbtn.sel{background:rgba(255,176,32,.2);border-color:var(--amber);color:var(--sand)}
 #topBtns{position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:11}
-.ibtn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);
-  color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ibtn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
 .ibtn:hover{border-color:var(--turq);transform:translateY(-2px);box-shadow:0 6px 18px rgba(47,212,196,.25)}
 .ibtn svg{width:19px;height:19px}
 .ibtn.warn:hover{border-color:var(--coral);box-shadow:0 6px 18px rgba(255,107,87,.3)}
@@ -67,29 +63,28 @@ body.state-play #hud,body.state-victory #hud,body.state-help #hud{opacity:1}
 #windTxt{font-size:11px;color:var(--dim);line-height:1.5}
 #windTxt b{color:var(--sand);font-weight:500}
 #fpsVal{color:var(--aqua)}
-#mmWrap{position:absolute;right:14px;bottom:14px;pointer-events:auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);
-  background:var(--glass);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(3,14,24,.5)}
-#mm{display:block;width:176px;height:176px;cursor:crosshair}
+#mmWrap{position:absolute;right:14px;bottom:14px;pointer-events:auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(3,14,24,.5)}
+#mm{display:block;width:184px;height:184px;cursor:crosshair}
 #mmHint{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:9px;letter-spacing:.6px;color:var(--dim);padding:3px;background:rgba(6,32,51,.7);pointer-events:none}
+#fishBtn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:12;display:none;align-items:center;gap:10px;padding:13px 22px;border-radius:16px;border:1.5px solid var(--sky);background:linear-gradient(120deg,rgba(15,111,143,.92),rgba(8,32,50,.92));backdrop-filter:blur(10px);color:var(--ink);font-family:'Rubik';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 30px rgba(76,195,255,.35);animation:fpulse 1.6s infinite}
+body.state-play #fishBtn.show{display:flex}
+#fishBtn:disabled{opacity:.55;animation:none;cursor:default}
+#fishBtn small{color:var(--dim);font-weight:400}
+@keyframes fpulse{0%,100%{box-shadow:0 8px 30px rgba(76,195,255,.35)}50%{box-shadow:0 8px 42px rgba(76,195,255,.65)}}
 #toasts{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
-.toast{display:flex;align-items:center;gap:9px;padding:10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--line);
-  backdrop-filter:blur(10px);font-size:13.5px;font-weight:500;animation:tin .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 8px 26px rgba(3,14,24,.5);max-width:86vw}
+.toast{display:flex;align-items:center;gap:9px;padding:10px 18px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:13.5px;font-weight:500;animation:tin .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 8px 26px rgba(3,14,24,.5);max-width:86vw}
 .toast.gold{border-color:rgba(255,176,32,.55)}.toast.good{border-color:rgba(61,220,132,.55)}.toast.bad{border-color:rgba(255,77,94,.55)}
 .toast.out{animation:tout .3s forwards}
 @keyframes tin{from{opacity:0;transform:translateY(-14px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes tout{to{opacity:0;transform:translateY(-10px) scale(.95)}}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:392px;max-width:100vw;z-index:20;display:flex;flex-direction:column;
-  background:linear-gradient(180deg,rgba(9,38,58,.94),rgba(6,26,42,.96));backdrop-filter:blur(14px);border-left:1px solid var(--line);
-  transform:translateX(105%);transition:transform .45s cubic-bezier(.2,1,.3,1);box-shadow:-20px 0 60px rgba(3,14,24,.55)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:392px;max-width:100vw;z-index:20;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(9,38,58,.95),rgba(6,26,42,.97));backdrop-filter:blur(14px);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,1,.3,1);box-shadow:-20px 0 60px rgba(3,14,24,.55)}
 #drawer.open{transform:none}
-#dHead{padding:22px 22px 16px;position:relative;overflow:hidden;flex:none;border-bottom:1px solid var(--line);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#2fd4c4) 26%,transparent),transparent 65%)}
+#dHead{padding:22px 22px 16px;position:relative;overflow:hidden;flex:none;border-bottom:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--acc,#2fd4c4) 26%,transparent),transparent 65%)}
 #dHead::after{content:'';position:absolute;left:22px;right:22px;bottom:0;height:2px;background:linear-gradient(90deg,var(--acc,#2fd4c4),transparent)}
 #dKicker{font-size:10px;letter-spacing:2.5px;color:var(--acc,#2fd4c4);font-weight:700;margin-bottom:7px}
-#dTitle{font-family:'Russo One';font-size:31px;font-weight:400;line-height:1.05}
+#dTitle{font-family:'Russo One';font-size:30px;font-weight:400;line-height:1.05}
 #dSub{color:var(--dim);font-size:13px;margin-top:5px}
-#dStamp{position:absolute;top:20px;right:52px;font-family:'Russo One';font-size:11px;letter-spacing:1.5px;color:var(--green);
-  border:2px solid var(--green);border-radius:8px;padding:4px 9px;transform:rotate(7deg);opacity:0;transition:opacity .4s}
+#dStamp{position:absolute;top:20px;right:52px;font-family:'Russo One';font-size:11px;letter-spacing:1.5px;color:var(--green);border:2px solid var(--green);border-radius:8px;padding:4px 9px;transform:rotate(7deg);opacity:0;transition:opacity .4s}
 #dStamp.show{opacity:.95}
 #dClose{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:rgba(6,32,51,.6);color:var(--dim);cursor:pointer;font-size:15px}
 #dClose:hover{color:var(--ink);border-color:var(--coral)}
@@ -108,42 +103,78 @@ body.state-play #hud,body.state-victory #hud,body.state-help #hud{opacity:1}
 .btn.pri:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,140,80,.5)}
 .btn.gho{background:rgba(47,212,196,.08);border:1px solid var(--line);color:var(--ink)}
 .btn.gho:hover{border-color:var(--turq)}
-.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;
-  background:rgba(3,14,24,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+#settings{position:fixed;top:66px;right:14px;width:302px;max-height:74vh;overflow-y:auto;z-index:25;border-radius:18px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(11,44,66,.97),rgba(6,26,42,.98));backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(2,10,18,.6);padding:18px;transform:translateX(120%);transition:transform .4s cubic-bezier(.2,1,.3,1)}
+#settings.open{transform:none}
+#settings h3{font-family:'Russo One';font-weight:400;font-size:16px;margin-bottom:4px}
+#settings .sub{font-size:11px;color:var(--dim);margin-bottom:14px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(47,212,196,.12);font-size:13px}
+.setrow label{color:#cfe6e4}
+.setrow input[type=range]{width:120px;accent-color:var(--turq)}
+.setrow select{font-size:12px;padding:5px 8px}
+.tgl{position:relative;width:40px;height:22px;flex:none}
+.tgl input{opacity:0;width:0;height:0}
+.tgl span{position:absolute;inset:0;border-radius:20px;background:rgba(159,195,201,.25);border:1px solid var(--line);cursor:pointer;transition:.2s}
+.tgl span::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.2s}
+.tgl input:checked+span{background:rgba(47,212,196,.35);border-color:var(--turq)}
+.tgl input:checked+span::after{left:20px;background:var(--aqua)}
+.setval{font-size:11px;color:var(--sand);min-width:34px;text-align:right}
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,14,24,.62);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s}
 .modal.show{opacity:1;pointer-events:auto}
-.card{width:min(560px,94vw);max-height:92vh;overflow-y:auto;border-radius:22px;padding:30px 32px;position:relative;
-  background:linear-gradient(160deg,rgba(11,44,66,.97),rgba(6,26,42,.98));border:1px solid var(--line);
-  box-shadow:0 30px 90px rgba(2,10,18,.7),inset 0 1px 0 rgba(143,245,228,.12);
-  transform:translateY(16px) scale(.97);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
+.card{width:min(560px,94vw);max-height:92vh;overflow-y:auto;border-radius:22px;padding:30px 32px;position:relative;background:linear-gradient(160deg,rgba(11,44,66,.97),rgba(6,26,42,.98));border:1px solid var(--line);box-shadow:0 30px 90px rgba(2,10,18,.7),inset 0 1px 0 rgba(143,245,228,.12);transform:translateY(16px) scale(.97);transition:transform .45s cubic-bezier(.2,1.2,.3,1)}
 .modal.show .card{transform:none}
 .card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--turq),var(--sand),var(--coral))}
-h1{font-family:'Russo One';font-weight:400;font-size:clamp(28px,5.4vw,42px);line-height:1.06;
-  background:linear-gradient(100deg,var(--aqua),var(--sand) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:'Russo One';font-weight:400;font-size:clamp(28px,5.4vw,42px);line-height:1.06;background:linear-gradient(100deg,var(--aqua),var(--sand) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
 .kick{font-size:11px;letter-spacing:3px;color:var(--turq);font-weight:700;margin-bottom:10px}
 .lead{color:#cfe6e4;font-size:14.5px;line-height:1.65;margin:14px 0 18px}
-.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .mchip{font-size:12px;padding:7px 12px;border-radius:20px;background:rgba(47,212,196,.1);border:1px solid var(--line)}
+.shiprow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.shipcard{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:rgba(15,111,143,.1);transition:all .2s}
+.shipcard:hover{border-color:var(--turq)}
+.shipcard.sel{border-color:var(--amber);background:rgba(255,176,32,.12);box-shadow:0 0 18px rgba(255,176,32,.2)}
+.shipcard h3{font-family:'Russo One';font-weight:400;font-size:15px;margin-bottom:2px}
+.shipcard .vn{font-size:11px;color:var(--dim);margin-bottom:8px}
+.statline{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--dim)}
+.statline span{width:52px;flex:none}
+.statbar{flex:1;height:5px;background:rgba(159,195,201,.18);border-radius:3px;overflow:hidden}
+.statbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--turq),var(--amber))}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px;margin:6px 0 18px;font-size:12.5px;color:#cfe6e4}
 .keys div{display:flex;align-items:center;gap:8px}
 kbd{font-family:'Rubik';font-size:11px;font-weight:700;background:rgba(143,245,228,.12);border:1px solid rgba(143,245,228,.3);border-bottom-width:2.5px;border-radius:6px;padding:2.5px 7px;color:var(--aqua);min-width:24px;text-align:center}
-.qrow{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:13px;color:var(--dim)}
+.qrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:13px;color:var(--dim)}
 select{font-family:'Rubik';font-size:13px;background:var(--navy);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
-.bigbtn{width:100%;font-family:'Russo One';font-weight:400;font-size:17px;letter-spacing:1px;padding:16px;border-radius:15px;border:none;cursor:pointer;
-  background:linear-gradient(115deg,var(--coral),var(--amber));color:#2a1206;box-shadow:0 10px 32px rgba(255,107,87,.4);transition:all .2s;animation:pulse 2.6s infinite}
+.bigbtn{width:100%;font-family:'Russo One';font-weight:400;font-size:17px;letter-spacing:1px;padding:16px;border-radius:15px;border:none;cursor:pointer;background:linear-gradient(115deg,var(--coral),var(--amber));color:#2a1206;box-shadow:0 10px 32px rgba(255,107,87,.4);transition:all .2s;animation:pulse 2.6s infinite}
 .bigbtn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 14px 40px rgba(255,140,80,.55)}
 @keyframes pulse{0%,100%{box-shadow:0 10px 32px rgba(255,107,87,.4)}50%{box-shadow:0 10px 42px rgba(255,176,32,.6)}}
 .foot{margin-top:14px;font-size:11px;color:var(--dim);text-align:center;letter-spacing:.4px}
-.vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+.vstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px}
 .vstat{background:rgba(15,111,143,.16);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}
-.vstat b{display:block;font-family:'Russo One';font-weight:400;font-size:23px;color:var(--sand)}
-.vstat small{font-size:10px;letter-spacing:1.5px;color:var(--dim)}
+.vstat b{display:block;font-family:'Russo One';font-weight:400;font-size:21px;color:var(--sand)}
+.vstat small{font-size:9.5px;letter-spacing:1.2px;color:var(--dim)}
 .vbtns{display:flex;gap:10px}
+#fBarWrap{margin:12px 0 18px}
+#fBar{position:relative;height:36px;border-radius:12px;background:linear-gradient(90deg,#0a2e44,#0f6f8f,#0a2e44);border:1px solid var(--line);overflow:hidden}
+#fTarget{position:absolute;top:0;bottom:0;background:rgba(61,220,132,.35);border-left:2px solid var(--green);border-right:2px solid var(--green)}
+#fMarker{position:absolute;top:-4px;bottom:-4px;width:6px;border-radius:3px;background:var(--sand);box-shadow:0 0 14px var(--amber);transform:translateX(-50%)}
+.flegend{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:6px}
+#fResult{display:none;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;background:rgba(15,111,143,.12)}
+#fResult .rar{display:inline-block;font-size:10px;letter-spacing:1.5px;font-weight:700;padding:3px 9px;border-radius:12px;margin-bottom:8px}
+#fResult h3{font-family:'Russo One';font-weight:400;font-size:21px}
+#fResult .vn{color:var(--dim);font-size:12px;margin:2px 0 8px}
+#fResult p{font-size:12.5px;color:#cfe6e4;line-height:1.55}
+.fishgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.fishcell{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(15,111,143,.1)}
+.fishcell.lock{opacity:.55}
+.fishcell .rar{font-size:9px;letter-spacing:1.2px;font-weight:700}
+.fishcell h4{font-family:'Russo One';font-weight:400;font-size:14px;margin:4px 0 2px}
+.fishcell .vn{font-size:11px;color:var(--dim)}
+.fishcell p{font-size:11px;color:#cfe6e4;margin-top:6px;line-height:1.5}
 #touch{position:fixed;inset:0;z-index:12;pointer-events:none;display:none}
 @media(pointer:coarse){body.state-play #touch{display:block}}
 .tcl{position:absolute;bottom:18px;display:flex;gap:12px;pointer-events:auto}
 .tcl.l{left:16px}.tcl.r{right:16px}
-.tbtn{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);
-  color:var(--aqua);font-size:23px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
+.tbtn{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);color:var(--aqua);font-size:23px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
 .tbtn:active{background:rgba(47,212,196,.3);border-color:var(--turq)}
 #fatal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:var(--deep);padding:20px;text-align:center}
 #fatal.show{display:flex}
@@ -153,13 +184,18 @@ select{font-family:'Rubik';font-size:13px;background:var(--navy);color:var(--ink
   #drawer.open{transform:none}
   #dTitle{font-size:24px}
   #mmWrap{top:66px;right:12px;bottom:auto}
-  #mm{width:112px;height:112px}
+  #mm{width:118px;height:118px}
   #mmHint{display:none}
-  #navCluster{bottom:96px;left:12px;transform:scale(.82);transform-origin:bottom left}
+  #navCluster{bottom:96px;left:12px;transform:scale(.8);transform-origin:bottom left}
   .chiprow{max-width:calc(100vw - 150px)}
   .chip{padding:6px 10px;font-size:11.5px}
   #toasts{top:60px}
   .keys{grid-template-columns:1fr}
+  .shiprow{grid-template-columns:1fr}
+  .vstats{grid-template-columns:1fr 1fr}
+  .fishgrid{grid-template-columns:1fr}
+  #settings{width:min(302px,calc(100vw - 24px))}
+  #fishBtn{bottom:92px;font-size:13px;padding:11px 16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
@@ -174,9 +210,12 @@ select{font-family:'Rubik';font-size:13px;background:var(--navy);color:var(--ink
     <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#2fd4c4" stroke-width="2"><path d="M3 15l4-8 5 5 4-9 5 12z" fill="rgba(47,212,196,.25)"/></svg>
       Острова <b id="islCount">0/5</b><span class="dots" id="islDots"><i></i><i></i><i></i><i></i><i></i></span></div>
     <div class="chip"><svg viewBox="0 0 24 24" fill="#ffd166"><circle cx="12" cy="12" r="7"/><circle cx="9.5" cy="9.5" r="2.4" fill="#fff6dd"/></svg>
-      Жемчуг <b id="pearlCount">0/14</b></div>
+      Жемчуг <b id="pearlCount">0/16</b></div>
+    <div class="chip click" id="fishChip" title="Коллекция улова"><svg viewBox="0 0 24 24" fill="none" stroke="#4cc3ff" stroke-width="2"><path d="M2 12s4-5 10-5 10 5 10 5-4 5-10 5S2 12 2 12z" fill="rgba(76,195,255,.2)"/><path d="M22 12l-3-3m3 3l-3 3"/><circle cx="8" cy="11" r=".8" fill="#4cc3ff"/></svg>
+      Улов <b id="fishCount">0/8</b></div>
     <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#9fc3c9" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
       <b id="timeVal">00:00</b></div>
+    <div class="chip"><span id="vesselName">Джонка</span><span class="vswitch"><button class="vbtn sel" id="vJunk">⛵</button><button class="vbtn" id="vBoat">🚤</button></span></div>
     <div class="chip" id="wayChip"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
       <span id="wayName">Курс</span> · <b id="wayDist">—</b><button id="wayCancel" title="Сбросить курс">✕</button></div>
   </div>
@@ -197,16 +236,35 @@ select{font-family:'Rubik';font-size:13px;background:var(--navy);color:var(--ink
       <div id="windTxt">ветер <b id="windKn">9 уз</b><br><span id="windHint">—</span> · <span id="fpsVal">60</span> fps</div>
     </div>
   </div>
-  <div id="mmWrap"><canvas id="mm" width="352" height="352"></canvas><div id="mmHint">клик по карте — проложить курс</div></div>
+  <div id="mmWrap"><canvas id="mm" width="368" height="368"></canvas><div id="mmHint">клик — курс · 🎣 — рыбацкие точки</div></div>
 </div>
+
+<button id="fishBtn">🎣 Рыбалка <small id="fishBtnSub">F</small></button>
 
 <div id="topBtns">
   <button class="ibtn" id="btnSound" title="Звук (M)" aria-pressed="true">
     <svg id="icoSndOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z" fill="rgba(47,212,196,.3)"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
     <svg id="icoSndOff" viewBox="0 0 24 24" fill="none" stroke="#ff6b57" stroke-width="2" style="display:none"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
   </button>
+  <button class="ibtn" id="btnSettings" title="Графика и окружение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
   <button class="ibtn" id="btnHelp" title="Справка (H)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.2"/><path d="M9.2 9.2a2.9 2.9 0 015.6 1c0 1.9-2.8 2.3-2.8 4"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>
   <button class="ibtn warn" id="btnRestart" title="Новый рейс (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></svg></button>
+</div>
+
+<div id="settings">
+  <h3>⚙️ Графика и окружение</h3>
+  <div class="sub">Применяется сразу, без перезагрузки</div>
+  <div class="setrow"><label>Качество</label><select id="setQuality"><option value="low">Низкое</option><option value="medium">Среднее</option><option value="high">Высокое</option></select></div>
+  <div class="setrow"><label>Высота волн</label><input type="range" id="setWaves" min="0.3" max="1.6" step="0.05"><span class="setval" id="valWaves"></span></div>
+  <div class="setrow"><label>Пена и блики</label><input type="range" id="setFoam" min="0" max="1.5" step="0.05"><span class="setval" id="valFoam"></span></div>
+  <div class="setrow"><label>Дальность тумана</label><input type="range" id="setFog" min="0.5" max="1.5" step="0.05"><span class="setval" id="valFog"></span></div>
+  <div class="setrow"><label>Тени</label><label class="tgl"><input type="checkbox" id="setShadows"><span></span></label></div>
+  <div class="setrow"><label>Облака</label><label class="tgl"><input type="checkbox" id="setClouds"><span></span></label></div>
+  <div class="setrow"><label>Птицы</label><label class="tgl"><input type="checkbox" id="setBirds"><span></span></label></div>
+  <div class="setrow"><label>Брызги и след</label><label class="tgl"><input type="checkbox" id="setParticles"><span></span></label></div>
+  <div class="setrow"><label>Метки островов</label><label class="tgl"><input type="checkbox" id="setLabels"><span></span></label></div>
+  <div class="setrow"><label>Зоны рыбалки</label><label class="tgl"><input type="checkbox" id="setZones"><span></span></label></div>
+  <div style="margin-top:14px"><button class="btn gho" id="setReset" style="width:100%">Сбросить настройки</button></div>
 </div>
 
 <div id="toasts"></div>
@@ -229,46 +287,80 @@ select{font-family:'Rubik';font-size:13px;background:var(--navy);color:var(--ink
 <div class="modal show" id="intro"><div class="card">
   <div class="kick">ВЬЕТНАМ · БУХТА НЯЧАНГ · 12.2°N 109.2°E</div>
   <h1>ПАРУСА<br>НЯЧАНГА</h1>
-  <p class="lead">Отшвартуйтесь от южного порта <b style="color:var(--sand)">Cầu&nbsp;Đá</b>, поймайте муссон и откройте все пять островов бухты. Каждый остров кликабельный: подплывите и нажмите на него, чтобы узнать его историю. По фарватеру рассыпан жемчуг — соберите по пути.</p>
-  <div class="mrow"><span class="mchip">🏝 5 островов</span><span class="mchip">🟡 14 жемчужин</span><span class="mchip">🌬 живой ветер</span><span class="mchip">🚡 канатка Vinpearl</span></div>
+  <p class="lead">Отшвартуйтесь от южного порта <b style="color:var(--sand)">Cầu&nbsp;Đá</b>, откройте все пять островов расширенной бухты, соберите жемчуг и поймайте местную рыбу в подсвеченных точках. Каждый остров кликабельный — у каждого своя история.</p>
+  <div class="mrow"><span class="mchip">🏝 5 островов</span><span class="mchip">🟡 16 жемчужин</span><span class="mchip">🎣 8 видов рыб</span><span class="mchip">🚤 2 судна</span></div>
+  <div class="shiprow">
+    <div class="shipcard sel" id="cardJunk">
+      <h3>⛵ Джонка «Gió Nam»</h3><div class="vn">парусная · зависит от ветра</div>
+      <div class="statline"><span>Скорость</span><div class="statbar"><i style="width:55%"></i></div></div>
+      <div class="statline"><span>Разгон</span><div class="statbar"><i style="width:40%"></i></div></div>
+      <div class="statline"><span>Манёвр</span><div class="statbar"><i style="width:45%"></i></div></div>
+    </div>
+    <div class="shipcard" id="cardBoat">
+      <h3>🚤 Спидбот «Sao Biển»</h3><div class="vn">моторная · ветер не важен</div>
+      <div class="statline"><span>Скорость</span><div class="statbar"><i style="width:92%"></i></div></div>
+      <div class="statline"><span>Разгон</span><div class="statbar"><i style="width:88%"></i></div></div>
+      <div class="statline"><span>Манёвр</span><div class="statbar"><i style="width:80%"></i></div></div>
+    </div>
+  </div>
   <div class="keys">
-    <div><kbd>W</kbd><kbd>S</kbd> паруса вверх / вниз</div>
+    <div><kbd>W</kbd><kbd>S</kbd> газ / паруса</div>
     <div><kbd>A</kbd><kbd>D</kbd> руль</div>
-    <div><kbd>Space</kbd> убрать паруса</div>
-    <div><kbd>ЛКМ</kbd> инфо об острове</div>
-    <div><kbd>drag</kbd> камера · <kbd>колесо</kbd> зум</div>
+    <div><kbd>Space</kbd> тормоз</div>
+    <div><kbd>F</kbd> рыбалка в зоне</div>
+    <div><kbd>ЛКМ</kbd> инфо · <kbd>drag</kbd> камера</div>
     <div><kbd>M</kbd> звук · <kbd>H</kbd> справка</div>
   </div>
   <div class="qrow">Детализация моря:
-    <select id="q1"><option value="high">Высокая</option><option value="low">Экономная</option></select>
+    <select id="q1"><option value="low">Низкая</option><option value="medium">Средняя</option><option value="high">Высокая</option></select>
   </div>
   <button class="bigbtn" id="startBtn">⚓ ОТПЛЫТЬ ИЗ CẦU ĐÁ</button>
-  <div class="foot">Three.js · low-poly · весь мир сгенерирован процедурно</div>
+  <div class="foot">Three.js · low-poly · procedural world</div>
 </div></div>
 
 <div class="modal" id="help"><div class="card">
   <div class="kick">СУДОВАЯ РОЛЬ</div>
   <h1 style="font-size:28px">Справка шкипера</h1>
-  <p class="lead">Цель — открыть все 5 островов (подплыть ближе) и собрать жемчуг. Ветер меняет направление: с попутным ветром джонка идёт быстрее, против ветра — еле ползёт. Следите за янтарной стрелкой компаса.</p>
+  <p class="lead">Цель — открыть 5 островов, собрать жемчуг и поймать 8 видов рыб. Джонка ловит ветер (янтарная стрелка), спидбот от ветра не зависит. Рыбалка: зайдите в светящийся круг 🎣, нажмите F и подсеките в зелёной зоне. Чем реже рыба — тем уже зона и быстрее маркер.</p>
   <div class="keys">
-    <div><kbd>W</kbd>/<kbd>↑</kbd> поднять паруса</div><div><kbd>S</kbd>/<kbd>↓</kbd> спустить паруса</div>
-    <div><kbd>A</kbd><kbd>D</kbd> руль</div><div><kbd>Space</kbd> тормоз парусами</div>
-    <div><kbd>ЛКМ</kbd> по острову — карточка</div><div><kbd>клик</kbd> по миникарте — курс</div>
+    <div><kbd>W</kbd>/<kbd>↑</kbd> газ / паруса</div><div><kbd>S</kbd>/<kbd>↓</kbd> сброс</div>
+    <div><kbd>A</kbd><kbd>D</kbd> руль</div><div><kbd>Space</kbd> тормоз / подсечка</div>
+    <div><kbd>F</kbd> начать рыбалку</div><div><kbd>ЛКМ</kbd> карточка острова</div>
+    <div><kbd>клик</kbd> по миникарте — курс</div><div><kbd>⚙️</kbd> графика и окружение</div>
     <div><kbd>M</kbd> звук</div><div><kbd>R</kbd> новый рейс</div>
   </div>
   <div class="qrow">Детализация моря:
-    <select id="q2"><option value="high">Высокая</option><option value="low">Экономная</option></select>
+    <select id="q2"><option value="low">Низкая</option><option value="medium">Средняя</option><option value="high">Высокая</option></select>
   </div>
   <button class="bigbtn" id="helpClose">ПРОДОЛЖИТЬ ПЛАВАНИЕ</button>
+</div></div>
+
+<div class="modal" id="fishing"><div class="card">
+  <div class="kick" id="fZone">РЫБАЦКАЯ ТОЧКА</div>
+  <h1 id="fTitle" style="font-size:26px">Заброс…</h1>
+  <p class="lead" id="fStatus" style="margin-bottom:10px">Ждите поклёвки.</p>
+  <div id="fBarWrap"><div id="fBar"><div id="fTarget"></div><div id="fMarker"></div></div>
+    <div class="flegend"><span>мимо</span><span style="color:var(--green)">зелёная зона — подсечка</span><span>мимо</span></div></div>
+  <div id="fResult"></div>
+  <div class="vbtns"><button class="btn pri" id="fStrike">🎣 Подсечь!</button><button class="btn gho" id="fLeave">Уйти</button></div>
+</div></div>
+
+<div class="modal" id="collection"><div class="card">
+  <div class="kick">КОЛЛЕКЦИЯ · РЫБЫ КХАНЬХОА</div>
+  <h1 style="font-size:28px">Ваш улов</h1>
+  <p class="lead" style="margin-bottom:8px">Виды, которых вы поймали в бухте Нячанг. Редкость растёт от прибрежной мелочи до открытой воды.</p>
+  <div class="fishgrid" id="fishGrid"></div>
+  <button class="bigbtn" id="collClose">ЗАКРЫТЬ</button>
 </div></div>
 
 <div class="modal" id="victory"><div class="card">
   <div class="kick">РЕГАТА ЗАВЕРШЕНА</div>
   <h1 style="font-size:34px">Бухта покорена! 🎉</h1>
-  <p class="lead">Все пять островов Нячанга нанесены на вашу карту — от аквариума Три&nbsp;Нгуен до кораллов Хон&nbsp;Мун. Ветер попутный, шкипер!</p>
+  <p class="lead">Все пять островов Нячанга нанесены на карту. Жемчуг собран, рыба поймана — ветер попутный, шкипер!</p>
   <div class="vstats">
     <div class="vstat"><b id="vTime">—</b><small>ВРЕМЯ</small></div>
     <div class="vstat"><b id="vPearls">—</b><small>ЖЕМЧУГ</small></div>
+    <div class="vstat"><b id="vFish">—</b><small>УЛОВ</small></div>
     <div class="vstat"><b>5/5</b><small>ОСТРОВА</small></div>
   </div>
   <div class="vbtns"><button class="btn pri" id="vContinue">Плавать дальше</button><button class="btn gho" id="vRestart">Новый рейс</button></div>
@@ -282,7 +374,7 @@ select{font-family:'Rubik';font-size:13px;background:var(--navy);color:var(--ink
 <div id="fatal"><div class="card">
   <div class="kick">ОШИБКА ЗАГРУЗКИ</div>
   <h1 style="font-size:26px">Не удалось поднять паруса</h1>
-  <p class="lead" id="fatalMsg">Проверьте подключение к интернету (Three.js грузится с CDN) и поддержку WebGL, затем обновите страницу.</p>
+  <p class="lead" id="fatalMsg">Проверьте интернет (Three.js с CDN) и поддержку WebGL, затем обновите страницу.</p>
 </div></div>
 
 <script>
@@ -297,9 +389,8 @@ window.addEventListener('error',function(e){if(!window.__NT_OK&&e.message){var m
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-/* ============================== utils ============================== */
 const $=id=>document.getElementById(id);
-let _s=20261204; const rnd=()=>{_s|=0;_s=_s+0x6D2B79F5|0;let t=Math.imul(_s^_s>>>15,1|_s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+let _s=20261204;const rnd=()=>{_s|=0;_s=_s+0x6D2B79F5|0;let t=Math.imul(_s^_s>>>15,1|_s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 const rr=(a,b)=>a+rnd()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -311,12 +402,10 @@ function vn(x,z,seed){const ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz;
 const fmtDist=u=>{const m=u*10;return m<950?Math.round(m/10)*10+' м':(m/1000).toFixed(1).replace('.',',')+' км';};
 const fmtTime=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
 
-/* ============================== waves ============================== */
 const WAVES=[[0.96,0.28,0.075,1.05,0.55],[-0.41,0.91,0.12,1.45,0.34],[0.72,-0.69,0.20,2.10,0.20],[-0.90,-0.43,0.33,2.90,0.11]];
 let uAmp=1;
 function waveH(x,z,t){let h=0;for(const w of WAVES)h+=w[4]*Math.sin((x*w[0]+z*w[1])*w[2]+t*w[3]);return h*uAmp;}
 
-/* ============================== renderer ============================== */
 const canvas=$('scene');
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}
@@ -329,49 +418,43 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const FOGC=new THREE.Color(0xcdeef0);
-scene.fog=new THREE.Fog(FOGC,340,1150);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.5,2600);
+scene.fog=new THREE.Fog(FOGC,500,2100);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.5,3200);
 camera.position.set(-130,34,240);
-
 const SUN=new THREE.Vector3(350,480,220).normalize();
 const sunL=new THREE.DirectionalLight(0xfff1cf,2.6);
-sunL.position.copy(SUN).multiplyScalar(700).add(new THREE.Vector3(80,0,160));
+sunL.position.copy(SUN).multiplyScalar(900).add(new THREE.Vector3(200,0,300));
 sunL.castShadow=true;
 sunL.shadow.mapSize.set(COARSE?1024:2048,COARSE?1024:2048);
-const sc=sunL.shadow.camera;sc.left=-580;sc.right=580;sc.top=580;sc.bottom=-580;sc.near=50;sc.far=1600;
-sc.updateProjectionMatrix();
+const sc=sunL.shadow.camera;sc.left=-900;sc.right=900;sc.top=900;sc.bottom=-900;sc.near=50;sc.far=2200;sc.updateProjectionMatrix();
 sunL.shadow.bias=-0.0004;sunL.shadow.normalBias=2;
-sunL.target.position.set(80,0,160);
+sunL.target.position.set(200,0,300);
 scene.add(sunL,sunL.target);
 scene.add(new THREE.HemisphereLight(0x9fd8ff,0x2a7a6e,0.9));
 
-/* ============================== sky ============================== */
 const skyMat=new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,fog:false,
   uniforms:{uSun:{value:SUN},cTop:{value:new THREE.Color(0x1f7fd6)},cMid:{value:new THREE.Color(0x6fc6ef)},cHor:{value:FOGC.clone()},cSun:{value:new THREE.Color(0xffe9b0)}},
   vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader:`uniform vec3 uSun,cTop,cMid,cHor,cSun;varying vec3 vW;
   void main(){vec3 d=normalize(vW-cameraPosition);
-    vec3 col=mix(cHor,cMid,smoothstep(0.,0.32,d.y));
-    col=mix(col,cTop,smoothstep(0.28,0.95,d.y));
-    if(d.y<0.)col=cHor;
-    float sd=max(dot(d,uSun),0.);
+    vec3 col=mix(cHor,cMid,smoothstep(0.,0.32,d.y));col=mix(col,cTop,smoothstep(0.28,0.95,d.y));
+    if(d.y<0.)col=cHor;float sd=max(dot(d,uSun),0.);
     col+=cSun*(smoothstep(0.99935,0.99975,sd)*1.7+pow(sd,90.)*0.5+pow(sd,9.)*0.13);
     col+=vec3(1.,0.72,0.4)*pow(sd,3.)*(1.-clamp(d.y,0.,1.))*0.16;
     gl_FragColor=vec4(col,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`});
-const sky=new THREE.Mesh(new THREE.SphereGeometry(1900,24,14),skyMat);
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2800,24,14),skyMat);
 sky.frustumCulled=false;sky.renderOrder=-5;scene.add(sky);
 
-/* ============================== sea ============================== */
 const ISL_U=[new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4(),new THREE.Vector4()];
 const seaMat=new THREE.ShaderMaterial({
   extensions:{derivatives:true},
   uniforms:{
-    uTime:{value:0},uAmp:{value:1},uSun:{value:SUN},
-    uIsl:{value:ISL_U},uCnt:{value:6},
+    uTime:{value:0},uAmp:{value:1},uSun:{value:SUN},uIsl:{value:ISL_U},uCnt:{value:6},
+    uFoam:{value:1},uFogNear:{value:500},uFogFar:{value:2100},
     cDeep:{value:new THREE.Color(0x0b5a80)},cShal:{value:new THREE.Color(0x17b3a6)},
     cShore:{value:new THREE.Color(0x7ff0dc)},cFoam:{value:new THREE.Color(0xeafff7)},
     cSky:{value:new THREE.Color(0x9fd8ef)},cFog:{value:FOGC.clone()}},
@@ -384,15 +467,14 @@ const seaMat=new THREE.ShaderMaterial({
   void gw(vec2 p,vec2 d,float f,float s,float a,inout vec3 o){
     float ph=dot(p,d)*f+uTime*s;float sn=sin(ph),cs=cos(ph);
     o.x+=d.x*a*cs*0.55;o.z+=d.y*a*cs*0.55;o.y+=a*sn;}
-  void main(){vec3 o=position;vec2 p=position.xz;
+  void main(){vec3 o=position;vec2 p=(modelMatrix*vec4(position,1.)).xz;
     gw(p,vec2(0.96,0.28),0.075,1.05,0.55*uAmp,o);
     gw(p,vec2(-0.41,0.91),0.12,1.45,0.34*uAmp,o);
     gw(p,vec2(0.72,-0.69),0.20,2.10,0.20*uAmp,o);
     gw(p,vec2(-0.90,-0.43),0.33,2.90,0.11*uAmp,o);
     float shore=0.,ring=0.;
     for(int i=0;i<6;i++){if(i>=uCnt)break;
-      vec4 I=uIsl[i];vec2 q=(p-I.xy)/I.zw;
-      float d=(length(q)-1.)*min(I.z,I.w);
+      vec4 I=uIsl[i];vec2 q=(p-I.xy)/I.zw;float d=(length(q)-1.)*min(I.z,I.w);
       shore=max(shore,1.-smoothstep(4.,85.,d));
       ring=max(ring,smoothstep(1.,6.,d)*(1.-smoothstep(8.,20.,d)));}
     vShore=shore;
@@ -404,7 +486,7 @@ const seaMat=new THREE.ShaderMaterial({
     vec4 w=modelMatrix*vec4(o,1.);vW=w.xyz;
     gl_Position=projectionMatrix*viewMatrix*w;}`,
   fragmentShader:`
-  uniform vec3 uSun,cDeep,cShal,cShore,cFoam,cSky,cFog;
+  uniform vec3 uSun,cDeep,cShal,cShore,cFoam,cSky,cFog;uniform float uFoam,uFogNear,uFogFar;
   varying vec3 vW;varying float vShore,vFoam,vCa,vSpk;
   void main(){
     vec3 N=normalize(cross(dFdx(vW),dFdy(vW)));if(N.y<0.)N=-N;
@@ -412,14 +494,13 @@ const seaMat=new THREE.ShaderMaterial({
     vec3 col=mix(cDeep,cShal,vShore*0.85);
     col=mix(col,cShore,pow(vShore,3.)*0.9);
     col+=cShore*vCa*0.32;
-    col=mix(col,cFoam,vFoam);
-    float dif=max(dot(N,uSun),0.);
-    col*=0.72+0.5*dif;
+    col=mix(col,cFoam,clamp(vFoam*uFoam,0.,1.));
+    float dif=max(dot(N,uSun),0.);col*=0.72+0.5*dif;
     vec3 H=normalize(uSun+V);
     col=mix(col,cSky,pow(1.-max(dot(N,V),0.),3.)*0.45);
     col+=vec3(1.,0.95,0.8)*pow(max(dot(N,H),0.),140.)*0.9;
-    col+=vSpk*dif*1.3;
-    col=mix(col,cFog,smoothstep(320.,1050.,length(cameraPosition-vW)));
+    col+=vSpk*dif*1.3*uFoam;
+    col=mix(col,cFog,smoothstep(uFogNear,uFogFar,length(cameraPosition-vW)));
     gl_FragColor=vec4(col,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -427,14 +508,13 @@ const seaMat=new THREE.ShaderMaterial({
 let sea=null;
 function buildSea(seg){
   if(sea){sea.geometry.dispose();scene.remove(sea);}
-  const g=new THREE.PlaneGeometry(1700,1700,seg,seg);g.rotateX(-Math.PI/2);
-  sea=new THREE.Mesh(g,seaMat);sea.frustumCulled=false;scene.add(sea);
-}
+  const g=new THREE.PlaneGeometry(2600,2600,seg,seg);g.rotateX(-Math.PI/2);
+  sea=new THREE.Mesh(g,seaMat);sea.position.set(200,0,300);sea.frustumCulled=false;scene.add(sea);}
 
-/* ============================== materials ============================== */
 const matFlat=new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0,specular:0x000000});
 const matSail=new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0,specular:0x000000,side:THREE.DoubleSide});
 const matGlow=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false});
+const matGlass=new THREE.MeshPhongMaterial({color:0x8ff5e4,transparent:true,opacity:0.5,shininess:90,specular:0xffffff,flatShading:true,side:THREE.DoubleSide});
 function cg(geo,hex,jit=0.06){
   const c=new THREE.Color(hex),n=geo.attributes.position.count,a=new Float32Array(n*3);
   for(let i=0;i<n;i+=3){const m=1+(rnd()-0.5)*jit*2;
@@ -452,7 +532,6 @@ function merged(arr,mat=matFlat,shadow=true){
   const m=new THREE.Mesh(mergeGeometries(arr,false),mat);
   m.castShadow=shadow;m.receiveShadow=shadow;scene.add(m);return m;}
 
-/* ============================== flags (defined before any use) ============================== */
 function starFlagTex(){const cv=document.createElement('canvas');cv.width=128;cv.height=86;
   const c=cv.getContext('2d');c.fillStyle='#da251d';c.fillRect(0,0,128,86);
   c.fillStyle='#ffcd00';c.beginPath();const cx=64,cy=43,R=24,r=R*0.382;
@@ -467,7 +546,6 @@ function addFlag(parent,x,y,z,s=1){
   m.position.set(x,y,z);parent.add(m);
   flags.push({g,base:g.attributes.position.array.slice(),s});return m;}
 
-/* ============================== terrain ============================== */
 const FR=[1.16,1.03,0.90,0.72,0.52,0.32,0.14];
 const HF=[0,0.012,0.16,0.38,0.62,0.84,1.0];
 function buildTerrain(cx,cz,rx,rz,h,seed,pal){
@@ -481,75 +559,117 @@ function buildTerrain(cx,cz,rx,rz,h,seed,pal){
       row.push([x,y,z]);}
     rings.push(row);}
   const peak=[cx,h*1.06+(vn(cx,cz,seed)-0.5)*h*0.1,cz];
-  const pos=[];
-  const tri=(a,b,c)=>{pos.push(...a,...b,...c);};
+  const pos=[];const tri=(a,b,c)=>{pos.push(...a,...b,...c);};
   for(let r=0;r<FR.length-1;r++)for(let s=0;s<segs;s++){
     const s2=(s+1)%segs,a=rings[r][s],b=rings[r][s2],c=rings[r+1][s2],d=rings[r+1][s];
     tri(a,c,b);tri(a,d,c);}
   const last=rings[FR.length-1];
   for(let s=0;s<segs;s++)tri(peak,last[(s+1)%segs],last[s]);
   const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  g.computeVertexNormals();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();
   const n=g.attributes.position.count,col=new Float32Array(n*3),nor=g.attributes.normal.array;
   const C={sand:new THREE.Color(pal.sand),under:new THREE.Color(pal.under),g1:new THREE.Color(pal.g1),g2:new THREE.Color(pal.g2),rock:new THREE.Color(pal.rock)};
   for(let i=0;i<n;i+=3){
     const y=(g.attributes.position.array[i*3+1]+g.attributes.position.array[(i+1)*3+1]+g.attributes.position.array[(i+2)*3+1])/3;
-    const slope=1-nor[i*3+1];
-    let c;
+    const slope=1-nor[i*3+1];let c;
     if(y<0)c=C.under;else if(y<Math.max(1.1,h*0.05))c=C.sand;
     else if(slope>0.42||y>h*0.82)c=C.rock;
     else c=(vn(i*0.13,seed,seed)>0.5)?C.g1:C.g2;
     const m=1+(rnd()-0.5)*0.1;
     for(let k=0;k<3;k++){col[(i+k)*3]=c.r*m;col[(i+k)*3+1]=c.g*m;col[(i+k)*3+2]=c.b*m;}}
   g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  const mesh=new THREE.Mesh(g,matFlat);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
-  return mesh;}
+  const mesh=new THREE.Mesh(g,matFlat);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);return mesh;}
 const PAL={sand:0xf2d98d,under:0xcdb072,g1:0x35b565,g2:0x1e8a4a,rock:0x8a7f72};
 const PAL_MUN={sand:0xd9c27e,under:0xb09a66,g1:0x2c6e4c,g2:0x1d5038,rock:0x4b4552};
 
-/* ============================== data ============================== */
 const ISLANDS=[
- {id:'mieu',name:'Hòn Miễu',ru:'Хон Мьеу · Три Нгуен',sub:'«остров храма» — аквариум и рыбачья деревня',cx:-5,cz:265,rx:52,rz:52,h:30,seed:11,acc:'#4cc3ff',
-  coords:'≈12.186°N · 109.226°E',facts:[['ПЛОЩАДЬ','≈1 км²'],['ОТ ПОРТА','≈1 км'],['АКВАРИУМ','с 1971 года'],['ДЕРЕВНЯ','Làng Chài']],
-  p1:'Ближайший к порту остров бухты. Его визитная карточка — аквариум Три Нгуен, построенный в 1971 году в форме огромного каменного корабля: внутри — лагуна с акулами, скатами и черепахами, десятки бассейнов с рифовыми рыбами.',
-  p2:'С противоположной стороны — плавучая рыбачья деревня: дома на сваях, садки с рыбой и знаменитые круглые лодки-корзины «тхунг чай», оплетённые бамбуком и просмоленные смолой. Здесь же — пляж Бай Сой из гладкой гальки.',
-  tags:['🐠 аквариум Три Нгуен','🧺 лодки-корзины','🏘 плавучая деревня','🪨 пляж Бай Сой']},
- {id:'mot',name:'Hòn Một',ru:'Хон Мот',sub:'«один остров» — крошечный рай снорклинга',cx:150,cz:335,rx:26,rz:26,h:12,seed:23,acc:'#ffb020',
-  coords:'≈12.176°N · 109.245°E',facts:[['ПЛОЩАДЬ','≈7 га'],['ОТ ПОРТА','≈3 км'],['ГЛУБИНЫ','1–3 м'],['БАР','плавучий']],
-  p1:'Самый маленький обитаемый остров бухты — всего несколько гектаров, пара пальм и небольшая рыбацкая община. Вокруг — мелководные коралловые сады, где маска с трубкой заменяет любой аттракцион.',
-  p2:'Главная легенда Хон Мота — плавучий бар: плот с коктейлями, куда гости доплывают прямо с лодок. Отсюда открывается лучший вид на гигантский Хон Че с его канатной дорогой.',
-  tags:['🤿 снорклинг','🍹 плавучий бар','🐟 коралловое мелководье','📸 вид на Хон Че']},
- {id:'tam',name:'Hòn Tằm',ru:'Хон Там',sub:'«остров шелкопряда» — курортная лагуна',cx:205,cz:175,rx:62,rz:62,h:26,seed:37,acc:'#ff6b57',
-  coords:'≈12.183°N · 109.259°E',facts:[['ПЛОЩАДЬ','≈110 га'],['ОТ ПОРТА','≈4 км'],['ПЛЯЖ','≈500 м'],['КУРОРТ','MerPerle']],
-  p1:'Название остров получил от шелководства: «tằm» — шелкопряд, когда-то здесь выращивали тутовые деревья для шёлка. Сегодня вместо плантаций — курорт MerPerle с виллами, бассейнами и пологим песчаным пляжем.',
-  p2:'Хон Там — столица водных развлечений Нячанга: парасейлинг, гидроциклы, «бананы» и прогулки по морскому дну в шлемах-аквалангах. Длинный деревянный пирс встречает туристические джонки со всего залива.',
-  tags:['🏖 песчаный пляж','🪂 парасейлинг','🛥 гидроциклы','🏨 виллы у лагуны']},
- {id:'mun',name:'Hòn Mun',ru:'Хон Мун',sub:'«чёрное дерево» — морской заповедник',cx:115,cz:470,rx:50,rz:50,h:42,seed:53,acc:'#b06bff',
-  coords:'≈12.166°N · 109.303°E',facts:[['СУША','≈160 га'],['ЗАПОВЕДНИК','с 2001 года'],['КОРАЛЛЫ','≈350 видов'],['ПОГРУЖЕНИЯ','10–30 м']],
-  p1:'Первый морской заповедник Вьетнама (2001). Имя острову дали чёрные, будто эбеновые скалы — «mun» значит чёрное дерево. Под водой — самая богатая рифовая система страны: около 350 видов кораллов и сотни видов рыб.',
-  p2:'Сюда плывут дайверы со всего мира: подводные пещеры, стены кораллов и прозрачная вода. Рыбалка и добыча кораллов запрещены — риф охраняют, а у берега дежурят буи дайв-центров.',
-  tags:['🤿 дайвинг','🪸 350 видов кораллов','🛡 заповедник','🖤 эбеновые скалы']},
- {id:'tre',name:'Hòn Tre',ru:'Хон Че',sub:'«бамбуковый остров» — гигант бухты',cx:400,cz:15,rx:125,rz:125,h:80,seed:71,acc:'#3ddc84',
+ {id:'mieu',name:'Hòn Miễu',ru:'Хон Мьеу · Три Нгуен',sub:'аквариум и рыбачья деревня',cx:20,cz:360,rx:52,rz:52,h:30,seed:11,acc:'#4cc3ff',
+  coords:'≈12.186°N · 109.226°E',facts:[['ПЛОЩАДЬ','≈1 км²'],['ОТ ПОРТА','≈2 км'],['АКВАРИУМ','с 1971'],['ДЕРЕВНЯ','Làng Chài']],
+  p1:'Ближайший к порту остров расширенной бухты. Визитная карточка — аквариум Три Нгуен (1971) в форме каменного корабля: лагуна с акулами и скатами, десятки бассейнов с рифовыми рыбами.',
+  p2:'С противоположной стороны — плавучая деревня: дома на сваях, садки и круглые лодки-корзины «тхунг чай». Здесь же пляж Бай Сой из гладкой гальки и первая рыбацкая точка рейса.',
+  tags:['🐠 аквариум','🧺 лодки-корзины','🏘 плавучая деревня','🎣 лагуна']},
+ {id:'mot',name:'Hòn Một',ru:'Хон Мот',sub:'крошечный рай снорклинга',cx:330,cz:520,rx:26,rz:26,h:12,seed:23,acc:'#ffb020',
+  coords:'≈12.176°N · 109.245°E',facts:[['ПЛОЩАДЬ','≈7 га'],['ОТ ПОРТА','≈5 км'],['ГЛУБИНЫ','1–3 м'],['БАР','плавучий']],
+  p1:'Самый маленький обитаемый остров бухты — пара пальм и рыбацкая община. Вокруг мелководные коралловые сады, где маска с трубкой заменяет аттракцион.',
+  p2:'Легенда Хон Мота — плавучий бар с коктейлями. Отсюда лучший вид на гигантский Хон Че, а у рифа держатся груперы и луцианы.',
+  tags:['🤿 снорклинг','🍹 плавучий бар','🐟 риф','📸 вид на Хон Че']},
+ {id:'tam',name:'Hòn Tằm',ru:'Хон Там',sub:'«остров шелкопряда» — курорт',cx:430,cz:240,rx:62,rz:62,h:26,seed:37,acc:'#ff6b57',
+  coords:'≈12.183°N · 109.259°E',facts:[['ПЛОЩАДЬ','≈110 га'],['ОТ ПОРТА','≈5 км'],['ПЛЯЖ','≈500 м'],['КУРОРТ','MerPerle']],
+  p1:'«Tằm» — шелкопряд: когда-то здесь выращивали тутовые деревья. Сегодня курорт MerPerle с виллами, бассейнами и пологим пляжем.',
+  p2:'Столица водных развлечений Нячанга: парасейлинг, гидроциклы, «бананы». Длинный пирс встречает джонки, а у его свай — макрель и луциан.',
+  tags:['🏖 пляж','🪂 парасейлинг','🛥 гидроциклы','🎣 пирс']},
+ {id:'mun',name:'Hòn Mun',ru:'Хон Мун',sub:'морской заповедник',cx:260,cz:760,rx:50,rz:50,h:42,seed:53,acc:'#b06bff',
+  coords:'≈12.166°N · 109.303°E',facts:[['СУША','≈160 га'],['ЗАПОВЕДНИК','с 2001'],['КОРАЛЛЫ','≈350 видов'],['ПОГРУЖЕНИЯ','10–30 м']],
+  p1:'Первый морской заповедник Вьетнама (2001). Чёрные эбеновые скалы дали имя острову. Под водой — богатейшая рифовая система страны: около 350 видов кораллов.',
+  p2:'Сюда плывут дайверы со всего мира. Рыбалка внутри заповедника запрещена — наши рыбацкие точки лежат за его границами, в открытой воде.',
+  tags:['🤿 дайвинг','🪸 350 кораллов','🛡 заповедник','🖤 скалы']},
+ {id:'tre',name:'Hòn Tre',ru:'Хон Че',sub:'«бамбуковый остров» — гигант',cx:720,cz:-60,rx:125,rz:125,h:80,seed:71,acc:'#3ddc84',
   coords:'≈12.210°N · 109.280°E',facts:[['ПЛОЩАДЬ','≈36 км²'],['КАНАТКА','3 320 м'],['ПАРК','VinWonders'],['ПЛЯЖ','Bãi Trũ']],
-  p1:'Крупнейший остров бухты — в 30 раз больше Хон Мота. С материком его соединяет канатная дорога длиной 3 320 метров: в 2007 году она попала в Книгу рекордов Гиннесса как одна из длиннейших надморских канаток мира.',
-  p2:'На острове — парк развлечений VinWonders: сказочный замок, гигантское колесо обозрения, аквапарк и пляж Бай Чу. На склоне горы белыми буквами, как в Голливуде, выложено слово VINPEARL — маяк для всех шкиперов бухты.',
-  tags:['🚡 канатка-рекордсмен','🎡 колесо обозрения','🏰 замок VinWonders','🏖 пляж Бай Чу']}
+  p1:'Крупнейший остров бухты. С материком соединяет канатка 3 320 м — в 2007 году рекорд Гиннесса как одна из длиннейших надморских канаток.',
+  p2:'Парк VinWonders: сказочный замок, колесо обозрения, аквапарк, пляж Бай Чу. На склоне — белые буквы VINPEARL, маяк для шкиперов.',
+  tags:['🚡 канатка','🎡 колесо','🏰 замок','🏖 Бай Чу']}
 ];
 const MAIN={cx:-430,cz:-40,rx:300,rz:470,h:85,seed:5};
 const HEAD={cx:-185,cz:150,rx:58,rz:58,h:12,seed:9};
-const PORT={id:'port',name:'Cảng Cầu Đá',ru:'Порт Кау Да',sub:'южные ворота бухты Нячанг',cx:-100,cz:150,rx:24,rz:24,h:0,acc:'#f4d98c',
-  coords:'≈12.196°N · 109.213°E',facts:[['ОТ ЦЕНТРА','≈2 км'],['ИНСТИТУТ','с 1922 года'],['ТУРЫ','на 5 островов'],['КАНАТКА','на Хон Че']],
-  p1:'Южный порт Нячанга — отсюда отправляются все островные туры бухты: деревянные джонки, скоростные катера и паромы. Рядом — Институт океанографии, основанный в 1922 году: более 20 000 образцов морской жизни, скелет кита и легендарные заспиртованные коллекции.',
-  p2:'С мыса у порта стартует канатная дорога на Хон Че — кабинки плывут над морем больше трёх километров. Ваш рейс начинается именно здесь: швартуйтесь, поднимайте паруса и держите нос на юг.',
-  tags:['⚓ островные туры','🐋 институт океанографии','🚡 станция канатки','🎫 билеты на джонки']};
-const SHIPINFO={id:'ship',name:'Джонка «Gió Nam»',ru:'ваше судно · «Южный ветер»',sub:'деревянная туристическая джонка',acc:'#da251d',
-  coords:'порт приписки Cầu Đá',facts:[['ТИП','джонка'],['ПАРУСА','2, реечные'],['МАКС. ХОД','≈12 узлов'],['ГЛАЗА','на носу — оберег']],
-  p1:'Традиционная вьетнамская джонка: широкий корпус из тикового дерева, паруса с бамбуковыми рейками-баттенами — они держат форму даже на слабом ветру и рифятся одним движением. Глаза на носу — старый обычай рыбаков Южно-Китайского моря: лодка должна «видеть» путь.',
-  p2:'Управление простое: W/S — поднять/спустить паруса, A/D — руль. Янтарная стрелка компаса показывает, куда дует ветер: держите его в спину, и джонка полетит. Красный флаг с золотой звездой на мачте — флаг Вьетнама.',
-  tags:['⛵ реечные паруса','👁 глаза-оберег','🇻🇳 флаг на мачте','🌬 ловите попутный ветер']};
+const PORT={id:'port',name:'Cảng Cầu Đá',ru:'Порт Кау Да',sub:'южные ворота бухты',cx:-100,cz:150,rx:24,rz:24,h:0,acc:'#f4d98c',
+  coords:'≈12.196°N · 109.213°E',facts:[['ОТ ЦЕНТРА','≈2 км'],['ИНСТИТУТ','с 1922'],['ТУРЫ','5 островов'],['КАНАТКА','на Хон Че']],
+  p1:'Южный порт Нячанга — отсюда все островные туры. Рядом Институт океанографии (1922): 20 000 образцов, скелет кита, легендарные коллекции.',
+  p2:'С мыса стартует канатка на Хон Че. Ваш рейс начинается здесь: выбирайте судно, поднимайте паруса или запускайте мотор.',
+  tags:['⚓ туры','🐋 институт','🚡 канатка','🎫 билеты']};
+const VESSELS={
+  junk:{id:'junk',name:'Джонка «Gió Nam»',short:'Джонка',max:26,accel:0.7,turn:0.85,wind:true,
+    info:{id:'ship',name:'Джонка «Gió Nam»',ru:'парусное судно · «Южный ветер»',sub:'реечные паруса и ветер',acc:'#da251d',coords:'порт приписки Cầu Đá',
+      facts:[['ТИП','джонка'],['ПАРУСА','2 реечных'],['ХОД','≈14 узлов'],['ВЕТЕР','решает']],
+      p1:'Традиционная вьетнамская джонка: тиковый корпус, паруса с бамбуковыми рейками, глаза на носу — оберег рыбаков Южно-Китайского моря.',
+      p2:'W/S — паруса, A/D — руль. Держите ветер в спину (янтарная стрелка): с попутным ветром джонка идёт заметно быстрее.',
+      tags:['⛵ паруса','👁 глаза-оберег','🇻🇳 флаг','🌬 ветер']}},
+  boat:{id:'boat',name:'Спидбот «Sao Biển»',short:'Спидбот',max:42,accel:1.6,turn:1.5,wind:false,
+    info:{id:'ship',name:'Спидбот «Sao Biển»',ru:'моторное судно · «Морская звезда»',sub:'скорость и манёвр',acc:'#4cc3ff',coords:'порт приписки Cầu Đá',
+      facts:[['ТИП','спидбот'],['МОТОР','подвесной'],['ХОД','≈23 узла'],['ВЕТЕР','не важен']],
+      p1:'Скоростной катер для островных трансферов: белый корпус с красной полосой, ветровое стекло, подвесной мотор. Ветер ему безразличен.',
+      p2:'Разгоняется быстро, поворачивает резче джонки. Идеален для дальних точек и тунцового склона. W — газ, Space — сброс.',
+      tags:['🚤 мотор','⚡ разгон','🎯 манёвр','🌊 след']}}
+};
+const RAR=[{n:'ОБЫЧНАЯ',c:'#9fc3c9'},{n:'РЕДКАЯ',c:'#3ddc84'},{n:'ЭПИЧЕСКАЯ',c:'#ffb020'},{n:'ЛЕГЕНДАРНАЯ',c:'#b06bff'}];
+const FISH=[
+ {id:'nuc',vn:'Cá nục',ru:'Круглый скад',rar:0,col:0x9fd8ff,w:[0.2,0.9],fact:'Основная промысловая рыба Кханьхоа: ходит огромными косяками у поверхности.'},
+ {id:'trich',vn:'Cá trích',ru:'Сардинелла',rar:0,col:0xcfe6e4,w:[0.1,0.5],fact:'Серебристая стайная рыба; на рассвете у деревень кипит вода от её косяков.'},
+ {id:'mu',vn:'Cá mú',ru:'Групер',rar:1,col:0xff9a3d,w:[1,6],fact:'Засадный хищник рифов: прячется в гротах и атакует рывком.'},
+ {id:'hong',vn:'Cá hồng',ru:'Серебристый луциан',rar:1,col:0xff8fb3,w:[0.8,4],fact:'Любимец местных ресторанов; держится у свай пирсов и скал.'},
+ {id:'thu',vn:'Cá thu',ru:'Испанская макрель',rar:1,col:0x4cc3ff,w:[1.5,7],fact:'Стремительный пелагический хищник с тигровыми полосами.'},
+ {id:'ngu',vn:'Cá ngừ vây vàng',ru:'Желтопёрый тунец',rar:2,col:0xffd166,w:[8,35],fact:'Гордость провинции Кханьхоа: тунцовый промысел — визитная карточка Нячанга.'},
+ {id:'mahi',vn:'Cá mahi-mahi',ru:'Корифена',rar:2,col:0x3ddc84,w:[4,15],fact:'«Дорадо» — вспыхивает изумрудом и золотом прямо в воздухе при поклёвке.'},
+ {id:'kiem',vn:'Cá kiếm',ru:'Меч-рыба',rar:3,col:0xb06bff,w:[40,140],fact:'Легенда открытой воды: копьё-рострум и скорость под 90 км/ч.'}
+];
+const ZONES=[
+ {id:'z1',zone:true,name:'Лагуна Мьеу',ru:'рыбачья деревня',sub:'тихая вода у садков',cx:60,cz:400,rx:34,rz:34,acc:'#4cc3ff',
+  facts:[['ГЛУБИНА','3–8 м'],['ДНО','песок / ил'],['СЕЗОН','круглый год'],['УЛОВ','прибрежный']],
+  p1:'Тихая лагуна у плавучей деревни Хон Мьеу. Скад и сардинелла ходят под садками, подбирая корм.',
+  p2:'Идеальное место для первой рыбалки: широкая зона подсечки, спокойная вода.',
+  tags:['🎣 скад','🐟 сардинелла','🏘 деревня'],table:[['nuc',5],['trich',4],['hong',2],['mu',1]]},
+ {id:'z2',zone:true,name:'Риф Хон Мот',ru:'коралловый сад',sub:'снорклинг-риф',cx:380,cz:560,rx:30,rz:30,acc:'#ffb020',
+  facts:[['ГЛУБИНА','2–6 м'],['ДНО','кораллы'],['ЗАПРЕТ','не якориться'],['УЛОВ','рифовый']],
+  p1:'Мелководный риф у крошечного Хон Мота. Груперы и луцианы стоят в коралловых укрытиях.',
+  p2:'Зона уже, чем в лагуне: рифовая рыба осторожнее.',
+  tags:['🎣 групер','🐠 луциан','🪸 риф'],table:[['mu',4],['hong',3],['trich',2],['mahi',1]]},
+ {id:'z3',zone:true,name:'Пирс Хон Там',ru:'сваи курорта',sub:'спортивная рыбалка',cx:350,cz:210,rx:32,rz:32,acc:'#ff6b57',
+  facts:[['ГЛУБИНА','6–12 м'],['ДНО','сваи / камень'],['СТИЛЬ','джиггинг'],['УЛОВ','хищник']],
+  p1:'У длинного пирса Хон Там макрель режет мелочь, а луциан держится у свай.',
+  p2:'Спортивная точка: быстрые поклёвки и средняя зона подсечки.',
+  tags:['🎣 макрель','🐟 луциан','🛥 пирс'],table:[['hong',4],['thu',3],['nuc',2],['ngu',1]]},
+ {id:'z4',zone:true,name:'Тунцовый склон',ru:'открытая вода',sub:'глубокий свал',cx:620,cz:520,rx:40,rz:40,acc:'#3ddc84',
+  facts:[['ГЛУБИНА','30–60 м'],['ДНО','свал'],['СТИЛЬ','троллинг'],['УЛОВ','пелагический']],
+  p1:'Свал за Хон Че, где тёплое течение собирает тунца и корифену. Провинция Кханьхоа славится именно тунцом.',
+  p2:'Эпические виды и узкая зона подсечки. Иногда берёт меч-рыба.',
+  tags:['🎣 тунец','🐬 корифена','⚔ меч-рыба'],table:[['ngu',4],['thu',3],['mahi',2],['kiem',0.6]]},
+ {id:'z5',zone:true,name:'Открытое море',ru:'южный фарватер',sub:'за границей заповедника',cx:120,cz:820,rx:44,rz:44,acc:'#b06bff',
+  facts:[['ГЛУБИНА','40–80 м'],['ДНО','пелагиаль'],['СТИЛЬ','троллинг'],['УЛОВ','трофей']],
+  p1:'Южнее Хон Мун, вне границ заповедника. Здесь ходят тунец, корифена и меч-рыба.',
+  p2:'Самая сложная точка рейса: легендарная рыба и самый быстрый маркер.',
+  tags:['🎣 тунец','🐬 корифена','⚔ меч-рыба','🛡 вне заповедника'],table:[['nuc',3],['thu',3],['ngu',3],['mahi',2],['kiem',0.8]]}
+];
+for(const z of ZONES){z.cool=0;z.seen=false;}
 
-/* ============================== land ============================== */
 const terrains={};
 terrains.main=buildTerrain(MAIN.cx,MAIN.cz,MAIN.rx,MAIN.rz,MAIN.h,MAIN.seed,PAL);
 terrains.head=buildTerrain(HEAD.cx,HEAD.cz,HEAD.rx,HEAD.rz,HEAD.h,HEAD.seed,PAL);
@@ -561,7 +681,6 @@ function placeOn(I,frac,angDeg){const a=angDeg*Math.PI/180,x=I.cx+Math.cos(a)*I.
   const y=sampleY(terrains[I.id],x,z);return y===null?null:{x,y,z};}
 const ellK=(x,z,L)=>Math.hypot((x-L.cx)/L.rx,(z-L.cz)/L.rz);
 
-/* ============================== decorations ============================== */
 function palm(arr,x,y,z,s=1){
   const tilt=rr(-0.2,0.2);
   arr.push(cyl(0.13*s,0.22*s,2.1*s,5,0x9a6b3f,x+tilt*s,y+1.05*s,z));
@@ -587,9 +706,8 @@ for(const I of ISLANDS){
   for(let i=0;i<(I.id==='tre'?10:5);i++){const p=placeOn(I,rr(0.5,1.0),rr(0,360));
     if(p&&p.y>0.2)rock(arr,p.x,p.y,p.z,rr(0.7,2.0),I.id==='mun'?0x4b4552:0x8a7f72);}
   statics.push(...arr);}
-/* Hòn Miễu */
 {const I=ISLANDS[0],arr=[],gl=[];
- const p=placeOn(I,0.93,185)||{x:-53,y:0.5,z:261};
+ const p=placeOn(I,0.93,185)||{x:-30,y:0.5,z:356};
  arr.push(box(11,3.4,4.6,0xb9c4c9,p.x,p.y+1.7,p.z));
  arr.push(box(7,2.2,3.4,0xe8eef0,p.x-0.5,p.y+4.4,p.z));
  arr.push(xf(cg(new THREE.ConeGeometry(2.6,3.4,4).toNonIndexed(),0x4cc3ff),p.x+5.6,p.y+3.4,p.z,0,1,1.4));
@@ -612,7 +730,6 @@ for(const I of ISLANDS){
    g.rotateX(Math.PI);const m=new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0,specular:0,side:THREE.DoubleSide}));
    m.position.set(bx,0.5,bz);scene.add(m);
    baskets.push({m,x:bx,z:bz,ph:rr(0,6)});}}
-/* Hòn Một */
 {const I=ISLANDS[1];const bx=I.cx+Math.cos(4.36)*I.rx*1.7,bz=I.cz+Math.sin(4.36)*I.rz*1.7;
  const g=[];g.push(box(6,0.4,5,0xc98d52,0,0.8,0));
  g.push(box(3.4,1.1,1,0x8a5d35,0,1.55,-1.4));
@@ -622,7 +739,6 @@ for(const I of ISLANDS){
  const m=merged(g);m.position.set(bx,0,bz);scene.add(m);
  raft={m,x:bx,z:bz};
  const bg=[];for(let i=0;i<4;i++)bg.push(sph(0.4,0xffd166,bx-6+i*4,0.3,bz+6,6,4));statics.push(...bg);}
-/* Hòn Tằm */
 {const I=ISLANDS[2],arr=[],gl=[];
  for(let i=0;i<6;i++){const p=placeOn(I,0.55+(i%2)*0.14,100+i*16);
    if(p&&p.y>1)villa(arr,p.x,p.y-0.2,p.z,i%2?0x2fd4c4:0xff6b57,rr(0,1));}
@@ -632,7 +748,6 @@ for(const I of ISLANDS){
  arr.push(box(30,0.35,3.4,0xc98d52,px-14,1.35,pz));
  for(let i=0;i<6;i++){arr.push(cyl(0.16,0.16,3.4,5,0x6b4a26,px-2-i*5.4,-0.2,pz-1.4));arr.push(cyl(0.16,0.16,3.4,5,0x6b4a26,px-2-i*5.4,-0.2,pz+1.4));}
  statics.push(...arr);glows.push(...gl);}
-/* Hòn Mun */
 {const I=ISLANDS[3],arr=[];
  for(let i=0;i<6;i++){const p=placeOn(I,rr(0.85,1.0),rr(0,360));if(p)rock(arr,p.x,Math.max(p.y,0.3),p.z,rr(2.5,5),0x3d3846);}
  const cc=[0xff5f9e,0xb06bff,0xff9a3d,0x2fd4c4];
@@ -646,10 +761,9 @@ for(const I of ISLANDS){
  for(const[sx,sz]of[[-1.3,-0.7],[1.3,-0.7],[-1.3,0.7],[1.3,0.7]])g.push(cyl(0.06,0.06,1.2,4,0xd8cdb8,sx,1.7,sz));
  const m=merged(g);m.position.set(dx,0,dz);scene.add(m);
  diveBoat={m,x:dx,z:dz};}
-/* Hòn Tre */
 const wheel={rotor:null,cabins:[]};
 {const I=ISLANDS[4],arr=[],gl=[];
- const cp=placeOn(I,0.3,210)||{x:365,y:60,z:-5};
+ const cp=placeOn(I,0.3,210)||{x:685,y:60,z:-65};
  arr.push(box(10,5,8,0xf7e8f0,cp.x,cp.y+2.5,cp.z));
  for(const[ox,oz,c]of[[-4.4,-3.4,0xff8fb3],[4.4,-3.4,0x8fd0ff],[-4.4,3.4,0x8fd0ff],[4.4,3.4,0xff8fb3]]){
    arr.push(cyl(1.5,1.7,9,7,0xf7e8f0,cp.x+ox,cp.y+4.5,cp.z+oz));
@@ -660,7 +774,7 @@ const wheel={rotor:null,cabins:[]};
  for(let i=0;i<8;i++)arr.push(box(0.9,0.9,0.9,0xf7e8f0,cp.x-4.5+i*1.3,cp.y+5.4,cp.z+4.2));
  for(let i=0;i<4;i++)gl.push(box(0.7,1,0.1,0xfff2b0,cp.x-3+i*2,cp.y+3,cp.z+4.06));
  statics.push(...arr);glows.push(...gl);
- const wp=placeOn(I,0.9,255)||{x:368,y:2,z:-100};
+ const wp=placeOn(I,0.9,255)||{x:688,y:2,z:-175};
  const base=[],wy=wp.y;
  base.push(cyl(0.5,0.7,17,6,0xe8eef0,wp.x-2.4,wy+8,wp.z));
  base.push(cyl(0.5,0.7,17,6,0xe8eef0,wp.x+2.4,wy+8,wp.z));
@@ -677,14 +791,13 @@ const wheel={rotor:null,cabins:[]};
    const cab=new THREE.Mesh(cg(new THREE.BoxGeometry(1.7,1.9,1.7).toNonIndexed(),cc[i%6]),matFlat);
    cab.position.set(0,Math.cos(a)*14,Math.sin(a)*14);rotor.add(cab);wheel.cabins.push(cab);}
  wheel.rotor=rotor;
- const sp=placeOn(I,0.6,192)||{x:325,y:38,z:2};
+ const sp=placeOn(I,0.6,192)||{x:645,y:38,z:-58};
  const cv=document.createElement('canvas');cv.width=1024;cv.height=150;
  const c2=cv.getContext('2d');c2.font='900 104px Rubik,Arial';c2.textAlign='center';c2.textBaseline='middle';
  c2.fillStyle='rgba(10,30,40,.35)';c2.fillText('VINPEARL',516,80);c2.fillStyle='#ffffff';c2.fillText('VINPEARL',512,74);
  const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
  const sign=new THREE.Mesh(new THREE.PlaneGeometry(56,8.2),new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false,side:THREE.DoubleSide}));
  sign.position.set(sp.x-2,sp.y+6,sp.z);sign.rotation.y=-Math.PI/2;scene.add(sign);}
-/* city */
 {const arr=[],gl=[];
  for(let i=0;i<12;i++){const z=-245+i*25,x=-172-((i%3)*16)-rr(0,8);
    const y=sampleY(terrains.main,x,z);if(y===null)continue;
@@ -699,9 +812,8 @@ const wheel={rotor:null,cabins:[]};
  const mm=[];
  mm.push(cone(120,130,7,0x1d5038,-640,40,-260));mm.push(cone(100,110,7,0x24603f,-660,30,80));
  mm.push(cone(90,100,7,0x1d5038,-570,25,-430));
- mm.push(cone(60,35,7,0x2c6e5c,350,0,930));mm.push(cone(50,28,7,0x2c6e5c,-150,0,980));
+ mm.push(cone(60,35,7,0x2c6e5c,600,0,1250));mm.push(cone(50,28,7,0x2c6e5c,-100,0,1300));
  statics.push(...mm);}
-/* port */
 {const arr=[],gl=[];
  arr.push(box(46,0.4,6.5,0xc98d52,-105,1.5,150));
  for(let i=0;i<8;i++){arr.push(cyl(0.2,0.2,4,5,0x6b4a26,-126+i*6,-0.4,147.2));arr.push(cyl(0.2,0.2,4,5,0x6b4a26,-126+i*6,-0.4,152.8));}
@@ -724,13 +836,12 @@ const wheel={rotor:null,cabins:[]};
  const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;
  const s=new THREE.Mesh(new THREE.PlaneGeometry(6.5,1.4),new THREE.MeshBasicMaterial({map:t,toneMapped:false,side:THREE.DoubleSide}));
  s.position.set(-117.4,4.2,146);s.rotation.y=Math.PI/2;scene.add(s);}
-/* cable car */
 const cable={cabins:[]};
-{const A=new THREE.Vector3(-170,17,115),B=new THREE.Vector3(285,15,32);
+{const A=new THREE.Vector3(-170,17,115),B=new THREE.Vector3(600,15,-36);
  const sup=[A];const arr=[];
- for(let i=1;i<=5;i++){const t=i/6,p=A.clone().lerp(B,t);p.y=24;sup.push(p);
-   arr.push(cyl(0.5,0.9,26,6,0xe8eef0,p.x,11,p.z));
-   arr.push(box(3.4,0.7,1.6,0xda251d,p.x,24.3,p.z));}
+ for(let i=1;i<=8;i++){const t=i/9,p=A.clone().lerp(B,t);p.y=26;sup.push(p);
+   arr.push(cyl(0.5,0.9,28,6,0xe8eef0,p.x,12,p.z));
+   arr.push(box(3.4,0.7,1.6,0xda251d,p.x,26.3,p.z));}
  sup.push(B);
  arr.push(box(7,3,5,0xf7f3e8,A.x,A.y-2.5,A.z));arr.push(box(8,0.5,6,0xda251d,A.x,A.y-0.7,A.z));
  arr.push(box(7,3,5,0xf7f3e8,B.x,B.y-2.5,B.z));arr.push(box(8,0.5,6,0x2fd4c4,B.x,B.y-0.7,B.z));
@@ -741,7 +852,7 @@ const cable={cabins:[]};
    for(let i=0;i<sup.length;i++){pts.push(sup[i].clone().add(off));
      if(i<sup.length-1){const m=sup[i].clone().lerp(sup[i+1],0.5).add(off);m.y-=3.2;pts.push(m);}}
    const curve=new THREE.CatmullRomCurve3(pts,false,'catmullrom',0.5);
-   scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,140,0.14,4),new THREE.MeshPhongMaterial({color:0x35586b,shininess:10})));
+   scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,180,0.14,4),new THREE.MeshPhongMaterial({color:0x35586b,shininess:10})));
    const cc=[0xda251d,0xf2f4f4,0x2fd4c4,0xffb020];
    for(let i=0;i<4;i++){
      const g=[];g.push(box(1.9,2,1.9,cc[(i+side)%4],0,-1.6,0));g.push(cyl(0.08,0.08,1.2,4,0x35586b,0,-0.4,0));
@@ -751,7 +862,6 @@ const cable={cabins:[]};
 merged(statics);
 merged(glows,matGlow,false);
 
-/* ============================== ship ============================== */
 function buildShip(scale=1,furled=false){
   const grp=new THREE.Group();
   const shape=new THREE.Shape();
@@ -820,8 +930,47 @@ function buildShip(scale=1,furled=false){
   if(furled){sailM.sg.scale.y=0.12;sailF.sg.scale.y=0.12;bundleM.visible=true;}
   else bundleM.visible=false;
   return{grp,sailM,sailF,bundleM,rudM};}
+function buildSpeedboat(){
+  const grp=new THREE.Group();
+  const shape=new THREE.Shape();
+  shape.moveTo(6.2,0);shape.quadraticCurveTo(4.8,1.25,2.2,1.35);shape.lineTo(-4.2,1.3);
+  shape.quadraticCurveTo(-4.8,1.1,-4.8,0);shape.quadraticCurveTo(-4.8,-1.1,-4.2,-1.3);
+  shape.lineTo(2.2,-1.35);shape.quadraticCurveTo(4.8,-1.25,6.2,0);
+  const hullG=new THREE.ExtrudeGeometry(shape,{depth:1.5,bevelEnabled:false,steps:1});
+  hullG.rotateX(-Math.PI/2);
+  const hp=hullG.attributes.position;
+  for(let i=0;i<hp.count;i++){const y=hp.getY(i),t=clamp(y/1.5,0,1),f=0.5+0.5*t;
+    hp.setX(i,hp.getX(i)*f);hp.setZ(i,hp.getZ(i)*f);
+    hp.setY(i,y+Math.pow(Math.abs(hp.getX(i))/6.2,2)*0.4);}
+  hullG.computeVertexNormals();
+  const hc=new Float32Array(hp.count*3);
+  const cTop=new THREE.Color(0xf2f4f4),cBot=new THREE.Color(0x35586b),cStripe=new THREE.Color(0xda251d);
+  for(let i=0;i<hp.count;i++){const y=hp.getY(i);const c=y<0.5?cBot:(y>1.0&&y<1.25?cStripe:cTop);
+    hc[i*3]=c.r;hc[i*3+1]=c.g;hc[i*3+2]=c.b;}
+  hullG.setAttribute('color',new THREE.BufferAttribute(hc,3));
+  const hull=new THREE.Mesh(hullG,matFlat);hull.position.y=-0.4;grp.add(hull);
+  const det=[];
+  const deckG=new THREE.ShapeGeometry(shape).toNonIndexed();
+  deckG.rotateX(-Math.PI/2);deckG.scale(0.9,1,0.9);deckG.translate(0,1.12,0);
+  det.push(cg(deckG,0xe8eef0));
+  det.push(box(1.6,0.9,1.6,0x35586b,0.4,1.6,0));
+  det.push(box(1.2,0.5,1.4,0xf2f4f4,-1.6,1.4,0.6));
+  det.push(box(1.2,0.5,1.4,0xf2f4f4,-1.6,1.4,-0.6));
+  det.push(box(1.1,1.3,1.5,0x22303a,-4.6,1.4,0));
+  det.push(box(0.5,0.9,0.7,0x101418,-5.1,0.6,0));
+  det.push(cyl(0.05,0.07,2.2,5,0xd8cdb8,-3.8,2.4,0));
+  const detM=new THREE.Mesh(mergeGeometries(det,false),matFlat);grp.add(detM);
+  const glass=new THREE.Mesh(box(0.12,0.8,1.7,0x8ff5e4,1.3,2.1,0),matGlass);
+  glass.rotation.z=-0.35;grp.add(glass);
+  const gl=[];gl.push(sph(0.14,0x3ddc84,5.4,1.0,0.9,5,4));gl.push(sph(0.14,0xff5040,5.4,1.0,-0.9,5,4));
+  grp.add(new THREE.Mesh(mergeGeometries(gl,false),matGlow));
+  addFlag(grp,-3.8,3.4,0,0.6);
+  scene.add(grp);return{grp};}
 const ship=buildShip(1,false);
 ship.grp.traverse(o=>{if(o.isMesh)o.castShadow=false;});
+const boat=buildSpeedboat();
+boat.grp.visible=false;
+boat.grp.traverse(o=>{if(o.isMesh)o.castShadow=false;});
 const blob=new THREE.Mesh(new THREE.CircleGeometry(5,20).rotateX(-Math.PI/2),
   new THREE.MeshBasicMaterial({color:0x03141f,transparent:true,opacity:0.22,depthWrite:false}));
 blob.scale.set(1.35,1,0.6);blob.position.y=0.12;scene.add(blob);
@@ -829,19 +978,18 @@ const bobbers=[];
 {const m1=buildShip(0.62,true);m1.grp.position.set(-96,0,140);m1.grp.rotation.y=-2.4;bobbers.push({o:m1.grp,x:-96,z:140,amp:0.5,ph:1});
  const m2=buildShip(0.58,true);m2.grp.position.set(-110,0,166);m2.grp.rotation.y=-0.6;bobbers.push({o:m2.grp,x:-110,z:166,amp:0.5,ph:3});}
 const distant=[];
-for(const[cx,cz,r,sp]of[[520,430,170,0.02],[-40,640,150,-0.016]]){
+for(const[cx,cz,r,sp]of[[900,600,200,0.02],[100,1050,180,-0.016]]){
   const j=buildShip(0.8,false);j.sailM.sg.scale.y=0.7;j.sailF.sg.scale.y=0.7;
   j.grp.traverse(o=>{if(o.isMesh)o.castShadow=false;});
   distant.push({j,cx,cz,r,sp,a:rr(0,6)});}
 
-/* ============================== clouds / birds ============================== */
 const clouds=[];
-for(let i=0;i<9;i++){const parts=[];const n=4+Math.floor(rnd()*3);
+for(let i=0;i<10;i++){const parts=[];const n=4+Math.floor(rnd()*3);
   for(let k=0;k<n;k++)parts.push(ico(rr(5,11),0xfffaf0,rr(-12,12),rr(-2,2),rr(-6,6),0.55));
   const m=new THREE.Mesh(mergeGeometries(parts,false),new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0,specular:0,emissive:0xffe9c9,emissiveIntensity:0.25}));
-  m.position.set(rr(-750,750),rr(115,185),rr(-700,750));scene.add(m);clouds.push(m);}
+  m.position.set(rr(-1000,1300),rr(115,190),rr(-800,1400));scene.add(m);clouds.push(m);}
 const birds=[];
-for(let i=0;i<5;i++){const I=ISLANDS[i%ISLANDS.length];
+for(let i=0;i<6;i++){const I=ISLANDS[i%ISLANDS.length];
   const g=new THREE.Group();
   const body=new THREE.Mesh(cg(new THREE.ConeGeometry(0.35,1.6,4).toNonIndexed(),0xf2f4f4),matFlat);
   body.rotation.z=-Math.PI/2;g.add(body);
@@ -849,8 +997,7 @@ for(let i=0;i<5;i++){const I=ISLANDS[i%ISLANDS.length];
   const wr=wl.clone();wr.position.z=-0.85;g.add(wr);
   scene.add(g);birds.push({g,wl,wr,cx:I.cx,cz:I.cz,r:I.rx+rr(20,40),h:rr(24,42),sp:rr(0.15,0.3),a:rr(0,6),ph:rr(0,6)});}
 
-/* ============================== pearls ============================== */
-const PEARL_POS=[[-42,198],[-32,212],[55,300],[100,322],[150,395],[170,430],[185,350],[215,275],[262,120],[270,60],[200,-30],[80,-60],[-60,-10],[-110,90]];
+const PEARL_POS=[[-30,230],[0,290],[120,420],[230,480],[310,640],[280,700],[330,560],[390,400],[540,140],[620,60],[520,-180],[300,-220],[80,-160],[-80,-40],[-120,80],[460,660]];
 function glowTex(){const cv=document.createElement('canvas');cv.width=64;cv.height=64;
   const c=cv.getContext('2d');const g=c.createRadialGradient(32,32,2,32,32,30);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.4,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
@@ -865,8 +1012,7 @@ for(const[x,z]of PEARL_POS){
   halo.scale.set(5,5,1);halo.position.copy(m.position);scene.add(halo);
   pearls.push({m,halo,x,z,ox:x,oz:z,taken:false,ph:rr(0,6)});}
 
-/* ============================== particles ============================== */
-const PN=340;
+const PN=380;
 const pGeo=new THREE.BufferGeometry();
 const pPos=new Float32Array(PN*3),pSize=new Float32Array(PN),pAlpha=new Float32Array(PN),pCol=new Float32Array(PN*3);
 pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
@@ -888,6 +1034,7 @@ const parts=[];for(let i=0;i<PN;i++)parts.push({life:0,age:0,x:0,y:-999,z:0,vx:0
 let pIdx=0;const _pc={};
 function pcolor(hex){return _pc[hex]||(_pc[hex]=new THREE.Color(hex));}
 function spawn(x,y,z,vx,vy,vz,life,size,color,grow=0,g=0){
+  if(!SETTINGS.particles)return;
   const p=parts[pIdx];pIdx=(pIdx+1)%PN;
   p.life=life;p.age=0;p.x=x;p.y=y;p.z=z;p.vx=vx;p.vy=vy;p.vz=vz;p.s0=size;p.grow=grow;p.g=g;
   const c=pcolor(color);p.cr=c.r;p.cg=c.g;p.cb=c.b;}
@@ -906,7 +1053,6 @@ function updParts(dt){
   pGeo.attributes.position.needsUpdate=true;pGeo.attributes.aSize.needsUpdate=true;
   pGeo.attributes.aAlpha.needsUpdate=true;pGeo.attributes.aColor.needsUpdate=true;}
 
-/* ============================== rings / waypoint ============================== */
 const hiRing=new THREE.Mesh(new THREE.RingGeometry(1,1.055,64).rotateX(-Math.PI/2),
   new THREE.MeshBasicMaterial({color:0xf4d98c,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthWrite:false}));
 hiRing.position.y=0.3;hiRing.visible=false;scene.add(hiRing);
@@ -917,32 +1063,49 @@ const wayBeam=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.9,34,8,1,true),
   new THREE.MeshBasicMaterial({color:0xffb020,transparent:true,opacity:0.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 wayBeam.position.y=17;wayGrp.add(wayRing,wayBeam);wayGrp.visible=false;scene.add(wayGrp);
 
-/* ============================== sea uniforms / proxies ============================== */
+const zoneVisuals=[];
+for(const z of ZONES){
+  const ring=new THREE.Mesh(new THREE.RingGeometry(0.94,1.0,48).rotateX(-Math.PI/2),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(z.acc),transparent:true,opacity:0.7,side:THREE.DoubleSide,depthWrite:false}));
+  ring.position.set(z.cx,0.35,z.cz);ring.scale.set(z.rx,1,z.rz);scene.add(ring);
+  const inner=new THREE.Mesh(new THREE.CircleGeometry(1,40).rotateX(-Math.PI/2),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(z.acc),transparent:true,opacity:0.08,side:THREE.DoubleSide,depthWrite:false}));
+  inner.position.set(z.cx,0.3,z.cz);inner.scale.set(z.rx*0.94,1,z.rz*0.94);scene.add(inner);
+  zoneVisuals.push({z,ring,inner});}
+
+const fishMat=new THREE.MeshPhongMaterial({color:0xffffff,flatShading:true,shininess:30});
+const fishJumpMesh=new THREE.Group();
+{const body=cg(new THREE.ConeGeometry(0.5,1.8,6).toNonIndexed(),0xffffff);body.rotateZ(-Math.PI/2);
+ fishJumpMesh.add(new THREE.Mesh(body,fishMat));
+ const tail=cg(new THREE.ConeGeometry(0.4,0.7,4).toNonIndexed(),0xffffff);tail.rotateZ(Math.PI/2);tail.translate(-1.1,0,0);
+ fishJumpMesh.add(new THREE.Mesh(tail,fishMat));
+ fishJumpMesh.visible=false;scene.add(fishJumpMesh);}
+let fishJump={active:false,t:0,x:0,z:0,th:0,s:1};
+
 const LAND=[...ISLANDS,MAIN];
 LAND.forEach((L,i)=>ISL_U[i].set(L.cx,L.cz,L.rx,L.rz));
 seaMat.uniforms.uCnt.value=6;
 const proxies=[];
 function addProxy(entity,cx,cz,rx,rz,h){
   const m=new THREE.Mesh(new THREE.CylinderGeometry(Math.max(rx,rz)*1.15,Math.max(rx,rz)*1.15,h,10));
-  m.position.set(cx,h/2-2,cz);m.visible=false;m.userData.entity=entity;scene.add(m);proxies.push(m);}
+  m.position.set(cx,h/2-2,cz);m.visible=false;m.userData.entity=entity;scene.add(m);proxies.push(m);return m;}
 for(const I of ISLANDS)addProxy(I,I.cx,I.cz,I.rx,I.rz,I.h+18);
 addProxy(PORT,-105,150,30,26,16);
-const shipProxy=new THREE.Mesh(new THREE.CylinderGeometry(7,7,14,8));shipProxy.visible=false;
-shipProxy.position.set(-62,5,158);shipProxy.userData.entity=SHIPINFO;scene.add(shipProxy);proxies.push(shipProxy);
+for(const z of ZONES)addProxy(z,z.cx,z.cz,z.rx,z.rz,10);
+const shipProxy=addProxy(VESSELS.junk.info,-62,158,7,7,14);
 
-/* ============================== labels ============================== */
 const labelWrap=$('labels');const labels=[];
 function addLabel(entity,x,y,z,short){
-  const el=document.createElement('div');el.className='lbl';
+  const el=document.createElement('div');el.className='lbl'+(entity.zone?' zone':'');
   el.innerHTML=`<span class="dot"></span><span>${entity.name}</span><span class="vn">${short}</span>`;
   el.addEventListener('click',()=>{if(state==='play'||state==='victory')openInfo(entity);});
   labelWrap.appendChild(el);labels.push({el,entity,p:new THREE.Vector3(x,y,z)});}
 for(const I of ISLANDS)addLabel(I,I.cx,I.h+13,I.cz,I.ru.split('·')[0].trim());
 addLabel(PORT,-105,14,150,'порт');
 labels[labels.length-1].el.classList.add('done');
+for(const z of ZONES)addLabel(z,z.cx,7,z.cz,'🎣');
 
-/* ============================== audio ============================== */
-const AU={ctx:null,master:null,muted:false,started:false,windGain:null,gullT:8};
+const AU={ctx:null,master:null,muted:false,started:false,windGain:null,engineGain:null,engineOsc:null,gullT:8};
 function auInit(){
   if(AU.started)return;
   try{AU.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
@@ -959,7 +1122,11 @@ function auInit(){
   const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=0.7;
   AU.windGain=c.createGain();AU.windGain.gain.value=0;
   wind.connect(bp);bp.connect(AU.windGain);AU.windGain.connect(AU.master);wind.start();
-  AU.started=true;}
+  const eng=c.createOscillator();eng.type='sawtooth';eng.frequency.value=55;
+  const ef=c.createBiquadFilter();ef.type='lowpass';ef.frequency.value=260;
+  AU.engineGain=c.createGain();AU.engineGain.gain.value=0;
+  eng.connect(ef);ef.connect(AU.engineGain);AU.engineGain.connect(AU.master);eng.start();
+  AU.engineOsc=eng;AU.started=true;}
 function tone(f,t0,dur,vol,type='sine',slide=0){
   if(!AU.started||AU.muted)return;const c=AU.ctx,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);
@@ -980,26 +1147,34 @@ const sfx={
     const g=c.createGain();g.gain.value=0.3;s.connect(f);f.connect(g);g.connect(AU.master);s.start();},
   creak(){tone(160,0,0.22,0.08,'sawtooth',80);},
   gull(){tone(1250,0,0.18,0.045,'sine',950);tone(1350,0.25,0.22,0.04,'sine',880);},
-  way(){tone(880,0,0.15,0.12);tone(1174,0.1,0.2,0.12);}};
+  way(){tone(880,0,0.15,0.12);tone(1174,0.1,0.2,0.12);},
+  bite(){tone(440,0,0.1,0.2);tone(660,0.1,0.15,0.2);},
+  catch(r){const base=[523,659,784,1046];for(let i=0;i<=r+1;i++)tone(base[Math.min(i,3)]*(1+r*0.1),i*0.1,0.4,0.2,'triangle');},
+  fail(){tone(220,0,0.3,0.2,'sawtooth',110);},
+  swap(){tone(392,0,0.12,0.15);tone(587,0.1,0.18,0.15);}};
 function setMute(m){AU.muted=m;
   if(AU.master)AU.master.gain.setTargetAtTime(m?0:0.8,AU.ctx.currentTime,0.05);
   if(!m&&AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();
   $('icoSndOn').style.display=m?'none':'block';$('icoSndOff').style.display=m?'block':'none';
   $('btnSound').setAttribute('aria-pressed',String(!m));}
 
-/* ============================== state ============================== */
 let state='intro',elapsed=0,finished=false,victoryShown=false,pearlN=0,islN=0;
+let activeVessel='junk';
 const shipS={x:-62,z:158,th:Math.PI/2*0.9,spd:0,thr:0,thrS:0,steer:0,pitch:0,roll:0,y:0};
 let windDir=2.4,windT=0;
-let waypoint=null,selected=null,hovered=null;
-let camDist=27,camPitch=0.42,orbitYaw=0,shake=0;
+let waypoint=null,selected=null,hovered=null,activeZone=null;
+let camDist=30,camPitch=0.42,orbitYaw=0,shake=0;
 let camMode='attract',camT=0;const camFrom=new THREE.Vector3(),camLookFrom=new THREE.Vector3();
 const camPos=new THREE.Vector3(-130,34,240),camLook=new THREE.Vector3(-100,6,150);
 const input={up:false,down:false,left:false,right:false,brake:false};
 let boundToastT=0,collToastT=0,firstColl=true;
-let quality='high',autoDropped=false;
+let autoDropped=false;
+const fishCaught=new Set();
+const fishBest={};
+const fishState={phase:'idle',zone:null,fish:null,wait:0,marker:0,dir:1,speed:1,target:0.5,width:0.2,timer:0,weight:0};
+const SETTINGS={quality:COARSE?'low':'high',waves:1,foam:1,fog:1,shadows:true,clouds:true,birds:true,particles:true,labels:true,zones:true};
+try{const sv=JSON.parse(localStorage.getItem('nt_settings')||'null');if(sv)Object.assign(SETTINGS,sv);}catch(e){}
 
-/* ============================== UI ============================== */
 function toast(msg,cls='',icon='⛵'){
   const t=document.createElement('div');t.className='toast '+cls;
   t.innerHTML=`<span>${icon}</span><span>${msg}</span>`;
@@ -1010,7 +1185,7 @@ function setState(s){state=s;document.body.className='state-'+s;}
 function openInfo(e){
   selected=e;sfx.click();
   $('dHead').style.setProperty('--acc',e.acc);
-  $('dKicker').textContent=e.id==='port'?'ПОРТ ОТПРАВЛЕНИЯ':e.id==='ship'?'ВАШЕ СУДНО':'ОСТРОВ БУХТЫ НЯЧАНГ';
+  $('dKicker').textContent=e.zone?'РЫБАЦКАЯ ТОЧКА':e.id==='port'?'ПОРТ ОТПРАВЛЕНИЯ':e.id==='ship'?'ВАШЕ СУДНО':'ОСТРОВ БУХТЫ НЯЧАНГ';
   $('dTitle').textContent=e.name;$('dSub').textContent=e.ru+' — '+e.sub;
   $('dP1').textContent=e.p1;$('dP2').textContent=e.p2;
   $('dFacts').innerHTML=e.facts.map(f=>`<div class="fact"><small>${f[0]}</small><b>${f[1]}</b></div>`).join('');
@@ -1032,7 +1207,7 @@ function discover(I){
   if(islN===5&&!victoryShown){victoryShown=true;setTimeout(()=>{
     if(state!=='play')return;
     finished=true;setState('victory');sfx.fanfare();
-    $('vTime').textContent=fmtTime(elapsed);$('vPearls').textContent=pearlN+'/14';
+    $('vTime').textContent=fmtTime(elapsed);$('vPearls').textContent=pearlN+'/16';$('vFish').textContent=fishCaught.size+'/8';
     $('victory').classList.add('show');
     for(let i=0;i<5;i++)setTimeout(()=>burst(shipS.x+rr(-6,6),4,shipS.z+rr(-6,6),16,[0xff6b57,0xffb020,0x2fd4c4,0x4cc3ff,0xb06bff][i],8),i*140);
   },900);}}
@@ -1040,24 +1215,119 @@ function updHUD(){
   $('islCount').textContent=islN+'/5';
   const dots=$('islDots').children;
   ISLANDS.forEach((I,i)=>dots[i].classList.toggle('on',!!I.discovered));
-  $('pearlCount').textContent=pearlN+'/14';}
+  $('pearlCount').textContent=pearlN+'/16';
+  $('fishCount').textContent=fishCaught.size+'/8';}
+function selectVessel(id,quiet=false){
+  activeVessel=id;
+  ship.grp.visible=id==='junk';boat.grp.visible=id==='boat';
+  shipProxy.userData.entity=VESSELS[id].info;
+  blob.scale.set(id==='junk'?1.35:1.5,1,id==='junk'?0.6:0.5);
+  $('vesselName').textContent=VESSELS[id].short;
+  $('vJunk').classList.toggle('sel',id==='junk');$('vBoat').classList.toggle('sel',id==='boat');
+  $('cardJunk').classList.toggle('sel',id==='junk');$('cardBoat').classList.toggle('sel',id==='boat');
+  if(!quiet){sfx.swap();toast(id==='junk'?'Вы на джонке — ловите ветер':'Вы на спидботе — ветер не важен','','🚤');}}
 function resetGame(){
   shipS.x=-62;shipS.z=158;shipS.th=Math.PI/2*0.9;shipS.spd=0;shipS.thr=0;shipS.thrS=0;shipS.steer=0;
   elapsed=0;finished=false;victoryShown=false;pearlN=0;islN=0;
+  fishCaught.clear();for(const k in fishBest)delete fishBest[k];
+  for(const z of ZONES){z.cool=0;z.seen=false;}
   for(const p of pearls){p.taken=false;p.x=p.ox;p.z=p.oz;p.m.visible=true;p.halo.visible=true;}
   for(const I of ISLANDS){I.discovered=false;const li=labels.find(l=>l.entity===I);if(li)li.el.classList.remove('done');}
-  clearWaypoint();closeInfo();$('victory').classList.remove('show');
-  camMode='chase';orbitYaw=0;camDist=27;
+  clearWaypoint();closeInfo();$('victory').classList.remove('show');$('fishing').classList.remove('show');$('collection').classList.remove('show');
+  camMode='chase';orbitYaw=0;camDist=30;
   setState('play');updHUD();toast('Новый рейс из Cầu Đá. Попутного ветра!','','⚓');}
 
-/* ============================== input ============================== */
+function pickFish(zone){
+  let total=0;for(const[,w]of zone.table)total+=w;
+  let r=rnd()*total;
+  for(const[id,w]of zone.table){r-=w;if(r<=0)return FISH.find(f=>f.id===id);}
+  return FISH[0];}
+function startFishing(zone){
+  if(!zone||zone.cool>0||state!=='play')return;
+  activeZone=zone;fishState.zone=zone;fishState.fish=pickFish(zone);
+  fishState.phase='waiting';fishState.wait=rr(0.7,1.6);fishState.marker=0;fishState.dir=1;
+  const rar=fishState.fish.rar;
+  fishState.speed=0.9+rar*0.4;fishState.width=Math.max(0.08,0.26-rar*0.05);
+  fishState.target=rr(0.22,0.78);fishState.timer=5.5;
+  fishState.weight=rr(fishState.fish.w[0],fishState.fish.w[1]);
+  setState('fishing');$('fishing').classList.add('show');
+  $('fZone').textContent='🎣 '+zone.name.toUpperCase();
+  $('fTitle').textContent='Заброс…';$('fStatus').textContent='Поплавок пошёл. Ждите поклёвки — и бейте в зелёной зоне.';
+  $('fBarWrap').style.display='block';$('fResult').style.display='none';
+  $('fTarget').style.left=((fishState.target-fishState.width/2)*100)+'%';
+  $('fTarget').style.width=(fishState.width*100)+'%';
+  $('fMarker').style.left='0%';
+  $('fStrike').disabled=true;$('fStrike').textContent='🎣 Подсечь!';
+  sfx.click();}
+function strike(){
+  if(state!=='fishing')return;
+  if(fishState.phase==='result'){leaveFishing();return;}
+  if(fishState.phase!=='bite')return;
+  const ok=Math.abs(fishState.marker-fishState.target)<=fishState.width/2;
+  const f=fishState.fish,z=fishState.zone;
+  $('fBarWrap').style.display='none';$('fResult').style.display='block';
+  fishState.phase='result';$('fStrike').disabled=false;$('fStrike').textContent='Продолжить';
+  if(ok){
+    const first=!fishCaught.has(f.id);fishCaught.add(f.id);
+    fishBest[f.id]=Math.max(fishBest[f.id]||0,fishState.weight);
+    z.cool=14;sfx.catch(f.rar);
+    $('fTitle').textContent='Поймано!';$('fStatus').textContent=first?'Новый вид в коллекции!':'Отличный экземпляр!';
+    $('fResult').innerHTML=`<span class="rar" style="background:${RAR[f.rar].c}22;color:${RAR[f.rar].c};border:1px solid ${RAR[f.rar].c}">${RAR[f.rar].n}</span>
+      <h3>${f.ru}</h3><div class="vn">${f.vn} · ${fishState.weight.toFixed(1)} кг</div><p>${f.fact}</p>`;
+    burst(shipS.x,2,shipS.z,18,f.col,7);
+    const fx=Math.cos(shipS.th),fz=Math.sin(shipS.th);
+    fishJump={active:true,t:0,x:shipS.x+fx*6,z:shipS.z+fz*6,th:shipS.th,s:0.8+f.rar*0.4};
+    fishMat.color.set(f.col);fishJumpMesh.visible=true;
+    updHUD();
+    if(fishCaught.size===8)toast('Все 8 видов пойманы! 🏆','gold','🎣');
+  }else{
+    sfx.fail();$('fTitle').textContent='Сорвалась!';$('fStatus').textContent='Маркер прошёл мимо зелёной зоны. Попробуйте ещё раз.';
+    $('fResult').innerHTML=`<span class="rar" style="background:rgba(255,77,94,.15);color:var(--danger);border:1px solid var(--danger)">МИМО</span>
+      <h3>Пустой крючок</h3><div class="vn">рыба ушла на глубину</div><p>Подсечка должна попасть в зелёную зону. Чем реже рыба — тем уже зона и быстрее маркер.</p>`;
+    $('fStrike').textContent='Ещё заброс';
+  }}
+function leaveFishing(){
+  $('fishing').classList.remove('show');
+  if(fishState.phase==='result'&&$('fStrike').textContent==='Ещё заброс'&&fishState.zone){startFishing(fishState.zone);return;}
+  fishState.phase='idle';setState('play');}
+function updFishing(dt){
+  if(state!=='fishing')return;
+  if(fishState.phase==='waiting'){
+    fishState.wait-=dt;
+    if(fishState.wait<=0){fishState.phase='bite';sfx.bite();
+      $('fTitle').textContent='ПОКЛЁВКА!';$('fStatus').textContent='Жмите «Подсечь!» (или Space), когда маркер в зелёной зоне.';
+      $('fStrike').disabled=false;}}
+  else if(fishState.phase==='bite'){
+    fishState.marker+=fishState.dir*fishState.speed*dt;
+    if(fishState.marker>1){fishState.marker=1;fishState.dir=-1;}
+    if(fishState.marker<0){fishState.marker=0;fishState.dir=1;}
+    $('fMarker').style.left=(fishState.marker*100)+'%';
+    fishState.timer-=dt;
+    if(fishState.timer<=0){fishState.phase='bite';fishState.marker=99;strike();}}}
+function renderCollection(){
+  $('fishGrid').innerHTML=FISH.map(f=>{
+    const got=fishCaught.has(f.id);
+    return `<div class="fishcell${got?'':' lock'}">
+      <span class="rar" style="color:${RAR[f.rar].c}">${RAR[f.rar].n}</span>
+      <h4>${got?f.ru:'???'}</h4><div class="vn">${got?f.vn+' · рекорд '+(fishBest[f.id]||0).toFixed(1)+' кг':'не поймана'}</div>
+      <p>${got?f.fact:'Поймайте эту рыбу в одной из рыбацких точек бухты.'}</p></div>`;}).join('');}
+function openCollection(){if(state!=='play')return;renderCollection();setState('collection');$('collection').classList.add('show');sfx.click();}
+function closeCollection(){$('collection').classList.remove('show');setState('play');sfx.click();}
+
 const keymap={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake'};
 addEventListener('keydown',e=>{
+  if(state==='fishing'&&e.code==='Space'){e.preventDefault();strike();return;}
+  if(state==='fishing'&&e.code==='Escape'){leaveFishing();return;}
   if(keymap[e.code]!==undefined){input[keymap[e.code]]=true;e.preventDefault();}
   if(e.code==='KeyM')setMute(!AU.muted);
-  if(e.code==='KeyH'){if(state==='help')closeHelp();else openHelp();}
+  if(e.code==='KeyF'&&state==='play'&&activeZone)startFishing(activeZone);
+  if(e.code==='KeyH'&&(state==='play'||state==='intro'||state==='victory')){state==='help'?closeHelp():openHelp();}
   if(e.code==='KeyR'&&(state==='play'||state==='victory'))resetGame();
-  if(e.code==='Escape'){if($('drawer').classList.contains('open'))closeInfo();else if(state==='help')closeHelp();}});
+  if(e.code==='Escape'){
+    if($('drawer').classList.contains('open'))closeInfo();
+    else if(state==='help')closeHelp();
+    else if(state==='collection')closeCollection();
+    else if($('settings').classList.contains('open'))$('settings').classList.remove('open');}});
 addEventListener('keyup',e=>{if(keymap[e.code]!==undefined)input[keymap[e.code]]=false;});
 for(const[id,k]of[['tL','left'],['tR','right'],['tUp','up'],['tDown','down'],['tAnchor','brake']]){
   const el=$(id);
@@ -1085,9 +1355,9 @@ canvas.addEventListener('pointerup',e=>{
     const h=_ray.intersectObjects(proxies,false);
     if(h.length)openInfo(h[0].object.userData.entity);}
   pDown=false;pDrag=false;});
-canvas.addEventListener('wheel',e=>{e.preventDefault();camDist=clamp(camDist+e.deltaY*0.02,14,72);},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();camDist=clamp(camDist+e.deltaY*0.02,14,95);},{passive:false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-const MMR=620,MMC={x:80,z:160};
+const MMR=1000,MMC={x:200,z:300};
 $('mm').addEventListener('click',e=>{
   if(state!=='play')return;
   const r=$('mm').getBoundingClientRect();
@@ -1100,19 +1370,20 @@ $('mm').addEventListener('click',e=>{
   setWaypoint(wx,wz,'Метка');toast('Курс проложен по карте','','🧭');});
 $('wayCancel').addEventListener('click',()=>{clearWaypoint();sfx.click();});
 
-/* ============================== buttons ============================== */
 let helpReturn='play';
 function openHelp(){helpReturn=state;setState('help');$('help').classList.add('show');sfx.click();}
 function closeHelp(){$('help').classList.remove('show');setState(helpReturn);sfx.click();}
-$('btnHelp').addEventListener('click',()=>{state==='help'?closeHelp():openHelp();});
+$('btnHelp').addEventListener('click',()=>{state==='help'?closeHelp():(state==='play'||state==='intro'||state==='victory')&&openHelp();});
 $('helpClose').addEventListener('click',closeHelp);
 $('btnSound').addEventListener('click',()=>{setMute(!AU.muted);sfx.click();});
+$('btnSettings').addEventListener('click',()=>{$('settings').classList.toggle('open');sfx.click();});
 $('btnRestart').addEventListener('click',()=>{if(state==='play'||state==='victory')resetGame();});
 $('dClose').addEventListener('click',closeInfo);$('dCloseB').addEventListener('click',closeInfo);
 $('dCourse').addEventListener('click',()=>{
   if(!selected||selected.id==='ship')return;
   let tx,tz;
   if(selected.id==='port'){tx=-70;tz=158;}
+  else if(selected.zone){tx=selected.cx;tz=selected.cz;}
   else{const dx=shipS.x-selected.cx,dz=shipS.z-selected.cz,l=Math.hypot(dx,dz)||1;
     tx=selected.cx+dx/l*selected.rx*1.35;tz=selected.cz+dz/l*selected.rz*1.35;}
   setWaypoint(tx,tz,selected.name);toast(`Курс на ${selected.name}`,'gold','🧭');});
@@ -1123,18 +1394,55 @@ $('startBtn').addEventListener('click',()=>{
   $('intro').classList.remove('show');setState('play');
   camFrom.copy(camPos);camLookFrom.copy(camLook);camMode='trans';camT=0;
   updHUD();sfx.discover();
-  toast('Отшвартовались из порта Cầu Đá! W — поднять паруса','gold','⚓');});
-function setQuality(q){
-  quality=q;const high=q==='high';
-  buildSea(high?(COARSE?170:200):120);
-  uAmp=high?1:0.85;seaMat.uniforms.uAmp.value=uAmp;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,high?1.75:1.25));
-  $('q1').value=q;$('q2').value=q;}
-$('q1').addEventListener('change',e=>setQuality(e.target.value));
-$('q2').addEventListener('change',e=>setQuality(e.target.value));
-setQuality(COARSE?'low':'high');
+  toast('Отшвартовались из Cầu Đá! W — газ, F — рыбалка в зоне','gold','⚓');});
+$('cardJunk').addEventListener('click',()=>selectVessel('junk',true));
+$('cardBoat').addEventListener('click',()=>selectVessel('boat',true));
+$('vJunk').addEventListener('click',()=>{if(state==='play')selectVessel('junk');});
+$('vBoat').addEventListener('click',()=>{if(state==='play')selectVessel('boat');});
+$('fishChip').addEventListener('click',openCollection);
+$('fishBtn').addEventListener('click',()=>startFishing(activeZone));
+$('fStrike').addEventListener('click',strike);
+$('fLeave').addEventListener('click',()=>{fishState.phase='idle';$('fishing').classList.remove('show');setState('play');});
+$('collClose').addEventListener('click',closeCollection);
 
-/* ============================== minimap ============================== */
+function setQuality(q){
+  SETTINGS.quality=q;
+  const seg=q==='high'?250:q==='medium'?190:130;
+  buildSea(seg);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,q==='high'?1.75:q==='medium'?1.5:1.25));
+  $('q1').value=q;$('q2').value=q;$('setQuality').value=q;}
+function applySettings(save=true){
+  setQuality(SETTINGS.quality);
+  uAmp=SETTINGS.waves;seaMat.uniforms.uAmp.value=uAmp;
+  seaMat.uniforms.uFoam.value=SETTINGS.foam;
+  scene.fog.near=500*SETTINGS.fog;scene.fog.far=2100*SETTINGS.fog;
+  seaMat.uniforms.uFogNear.value=scene.fog.near;seaMat.uniforms.uFogFar.value=scene.fog.far;
+  sunL.castShadow=SETTINGS.shadows;renderer.shadowMap.needsUpdate=true;
+  for(const c of clouds)c.visible=SETTINGS.clouds;
+  for(const b of birds)b.g.visible=SETTINGS.birds;
+  labelWrap.style.display=SETTINGS.labels?'block':'none';
+  for(const zv of zoneVisuals){zv.ring.visible=SETTINGS.zones;zv.inner.visible=SETTINGS.zones;}
+  $('setWaves').value=SETTINGS.waves;$('valWaves').textContent=SETTINGS.waves.toFixed(2);
+  $('setFoam').value=SETTINGS.foam;$('valFoam').textContent=SETTINGS.foam.toFixed(2);
+  $('setFog').value=SETTINGS.fog;$('valFog').textContent=SETTINGS.fog.toFixed(2);
+  $('setShadows').checked=SETTINGS.shadows;$('setClouds').checked=SETTINGS.clouds;
+  $('setBirds').checked=SETTINGS.birds;$('setParticles').checked=SETTINGS.particles;
+  $('setLabels').checked=SETTINGS.labels;$('setZones').checked=SETTINGS.zones;
+  if(save){try{localStorage.setItem('nt_settings',JSON.stringify(SETTINGS));}catch(e){}}}
+$('q1').addEventListener('change',e=>{SETTINGS.quality=e.target.value;applySettings();});
+$('q2').addEventListener('change',e=>{SETTINGS.quality=e.target.value;applySettings();});
+$('setQuality').addEventListener('change',e=>{SETTINGS.quality=e.target.value;applySettings();});
+$('setWaves').addEventListener('input',e=>{SETTINGS.waves=+e.target.value;applySettings();});
+$('setFoam').addEventListener('input',e=>{SETTINGS.foam=+e.target.value;applySettings();});
+$('setFog').addEventListener('input',e=>{SETTINGS.fog=+e.target.value;applySettings();});
+for(const[id,key]of[['setShadows','shadows'],['setClouds','clouds'],['setBirds','birds'],['setParticles','particles'],['setLabels','labels'],['setZones','zones']])
+  $(id).addEventListener('change',e=>{SETTINGS[key]=e.target.checked;applySettings();});
+$('setReset').addEventListener('click',()=>{
+  Object.assign(SETTINGS,{quality:COARSE?'low':'high',waves:1,foam:1,fog:1,shadows:true,clouds:true,birds:true,particles:true,labels:true,zones:true});
+  applySettings();toast('Настройки сброшены','','⚙️');});
+applySettings(false);
+selectVessel('junk',true);
+
 const mm=$('mm').getContext('2d');let mmGrad=null;
 const mmPaths=ISLANDS.map(I=>{const p=new Path2D();
   for(let s=0;s<=20;s++){const a=s/20*Math.PI*2;
@@ -1144,7 +1452,7 @@ const mmPaths=ISLANDS.map(I=>{const p=new Path2D();
 const mmMain=new Path2D();mmMain.ellipse(MAIN.cx,MAIN.cz,MAIN.rx,MAIN.rz,0,0,6.29);
 const mmHead=new Path2D();mmHead.ellipse(HEAD.cx,HEAD.cz,HEAD.rx,HEAD.rz,0,0,6.29);
 function drawMM(t){
-  const S=352,s=S/(2*MMR);
+  const S=368,s=S/(2*MMR);
   mm.setTransform(1,0,0,1,0,0);
   if(!mmGrad){mmGrad=mm.createRadialGradient(S/2,S/2,20,S/2,S/2,S*0.7);mmGrad.addColorStop(0,'#0d4a66');mmGrad.addColorStop(1,'#062033');}
   mm.fillStyle=mmGrad;mm.fillRect(0,0,S,S);
@@ -1156,40 +1464,47 @@ function drawMM(t){
     mm.fillStyle=I.discovered?'#1c8a6e':'#2a5a50';mm.fill(mmPaths[i]);
     mm.strokeStyle=I.discovered?'#3ddc84':'#f4d98c';mm.stroke(mmPaths[i]);});
   mm.fillStyle='#f4d98c';mm.fillRect(-112,144,14,12);
+  for(const z of ZONES){mm.strokeStyle=z.cool>0?'rgba(76,195,255,.3)':'#4cc3ff';mm.lineWidth=2/s;
+    mm.beginPath();mm.arc(z.cx,z.cz,z.rx*0.8,0,6.29);mm.stroke();}
   mm.fillStyle='#ffd166';
   for(const p of pearls)if(!p.taken){mm.beginPath();mm.arc(p.x,p.z,4,0,6.29);mm.fill();}
   if(waypoint){mm.strokeStyle='#ffb020';mm.lineWidth=2.5/s;
     mm.beginPath();mm.arc(waypoint.x,waypoint.z,8+(t%1)*10,0,6.29);mm.stroke();
     mm.beginPath();mm.moveTo(waypoint.x-6,waypoint.z);mm.lineTo(waypoint.x+6,waypoint.z);
     mm.moveTo(waypoint.x,waypoint.z-6);mm.lineTo(waypoint.x,waypoint.z+6);mm.stroke();}
-  mm.save();mm.translate(shipS.x,shipS.z);mm.rotate(shipS.th);
-  mm.fillStyle='#ffffff';mm.beginPath();mm.moveTo(12,0);mm.lineTo(-8,7);mm.lineTo(-5,0);mm.lineTo(-8,-7);mm.closePath();mm.fill();
+  mm.setTransform(1,0,0,1,0,0);
+  const pxp=S/2+(shipS.x-MMC.x)*s,pyp=S/2+(shipS.z-MMC.z)*s;
+  mm.strokeStyle='rgba(143,245,228,.85)';mm.lineWidth=2;
+  mm.beginPath();mm.arc(pxp,pyp,11+Math.sin(t*4)*2,0,6.29);mm.stroke();
+  mm.save();mm.translate(pxp,pyp);mm.rotate(shipS.th);
+  mm.fillStyle='#ffffff';mm.strokeStyle='#062033';mm.lineWidth=2;
+  mm.beginPath();mm.moveTo(12,0);mm.lineTo(-9,8);mm.lineTo(-4,0);mm.lineTo(-9,-8);mm.closePath();mm.fill();mm.stroke();
   mm.restore();
-  mm.save();mm.translate(MMC.x-MMR+52,MMC.z-MMR+52);mm.rotate(windDir);
-  mm.strokeStyle='#ffb020';mm.lineWidth=3/s;
+  mm.save();mm.translate(52,52);mm.rotate(windDir);
+  mm.strokeStyle='#ffb020';mm.lineWidth=3;
   mm.beginPath();mm.moveTo(-16,0);mm.lineTo(16,0);mm.lineTo(9,-6);mm.moveTo(16,0);mm.lineTo(9,6);mm.stroke();
   mm.restore();}
 
-/* ============================== physics ============================== */
 const COLLIDERS=[...ISLANDS.map(I=>({cx:I.cx,cz:I.cz,rx:I.rx*1.04,rz:I.rz*1.04})),
   {cx:HEAD.cx,cz:HEAD.cz,rx:HEAD.rx*1.04,rz:HEAD.rz*1.04},
   {cx:-430,cz:-240,rx:280,rz:280},{cx:-430,cz:120,rx:290,rz:290},{cx:-100,cz:150,rx:16,rz:14}];
 function physics(dt,t){
   windT+=dt;windDir=2.4+Math.sin(windT*0.05)*0.55+Math.sin(windT*0.013)*0.3;
+  const V=VESSELS[activeVessel];
   const prevThr=shipS.thr;
   if(input.up)shipS.thr=clamp(shipS.thr+dt*0.55,0,1);
   if(input.down)shipS.thr=clamp(shipS.thr-dt*0.7,0,1);
   if(input.brake)shipS.thr=clamp(shipS.thr-dt*2.2,0,1);
-  if(Math.abs(shipS.thr-prevThr)>0.002&&rnd()<dt*2.5)sfx.creak();
+  if(activeVessel==='junk'&&Math.abs(shipS.thr-prevThr)>0.002&&rnd()<dt*2.5)sfx.creak();
   shipS.thrS=lerp(shipS.thrS,shipS.thr,damp(2.5,dt));
   const steerT=(input.right?1:0)-(input.left?1:0);
   shipS.steer=lerp(shipS.steer,steerT,damp(6,dt));
   const steerAuth=clamp(Math.abs(shipS.spd)/6,0.15,1);
-  shipS.th+=shipS.steer*dt*0.85*steerAuth*(shipS.spd>=0?1:-1);
+  shipS.th+=shipS.steer*dt*V.turn*steerAuth*(shipS.spd>=0?1:-1);
   const diff=Math.cos(shipS.th-windDir);
   const wf=0.55+0.65*(0.5+0.5*diff);
-  const target=shipS.thrS*26*wf*(input.brake?0.15:1);
-  shipS.spd=lerp(shipS.spd,target,damp(0.7,dt));
+  const target=shipS.thrS*V.max*(V.wind?wf:1)*(input.brake?0.15:1);
+  shipS.spd=lerp(shipS.spd,target,damp(V.accel,dt));
   shipS.x+=Math.cos(shipS.th)*shipS.spd*dt;
   shipS.z+=Math.sin(shipS.th)*shipS.spd*dt;
   for(const C of COLLIDERS){
@@ -1216,19 +1531,32 @@ function physics(dt,t){
     if(d<14){p.x=lerp(p.x,shipS.x,dt*2.2);p.z=lerp(p.z,shipS.z,dt*2.2);}
     if(d<7){p.taken=true;p.m.visible=false;p.halo.visible=false;pearlN++;sfx.pearl();
       burst(p.x,1.5,p.z,14,0xffd166,6);updHUD();
-      if(pearlN===14)toast('Вся жемчужная нить собрана! ✨','gold','🟡');
-      else if(pearlN%5===0)toast(`Жемчуг: ${pearlN}/14`,'gold','🟡');}}
+      if(pearlN===16)toast('Вся жемчужная нить собрана! ✨','gold','🟡');
+      else if(pearlN%5===0)toast(`Жемчуг: ${pearlN}/16`,'gold','🟡');}}
+  for(const z of ZONES)if(z.cool>0)z.cool=Math.max(0,z.cool-dt);
+  activeZone=null;
+  for(const z of ZONES)if(ellK(shipS.x,shipS.z,z)<1){activeZone=z;break;}
+  const fb=$('fishBtn');
+  if(activeZone){
+    fb.classList.add('show');
+    if(activeZone.cool>0){fb.disabled=true;$('fishBtnSub').textContent='перерыв '+Math.ceil(activeZone.cool)+'с';}
+    else{fb.disabled=false;$('fishBtnSub').textContent=activeZone.name+' · F';
+      if(!activeZone.seen){activeZone.seen=true;toast('Рыбацкая точка: '+activeZone.name+'. Нажмите F','good','🎣');}}
+  }else fb.classList.remove('show');
   if(waypoint){const d=Math.hypot(waypoint.x-shipS.x,waypoint.z-shipS.z);
     if(d<12){toast('Точка курса достигнута','good','🧭');sfx.way();clearWaypoint();}}
-  if(Math.abs(shipS.spd)>4&&rnd()<dt*Math.abs(shipS.spd)*1.4){
+  const wakeRate=activeVessel==='boat'?2.2:1.4;
+  if(Math.abs(shipS.spd)>4&&rnd()<dt*Math.abs(shipS.spd)*wakeRate){
     const sx=shipS.x-fx*5.5,sz=shipS.z-fz*5.5;
     spawn(sx+rr(-1.5,1.5),0.35,sz+rr(-1.5,1.5),-fx*2+rr(-1,1),0.2,-fz*2+rr(-1,1),1.7,rr(2.5,4),0xeafff7,1.6,0);}
-  if(Math.abs(shipS.spd)>15&&rnd()<dt*8)
+  if(Math.abs(shipS.spd)>(activeVessel==='boat'?12:15)&&rnd()<dt*10)
     spawn(shipS.x+fx*5,0.6,shipS.z+fz*5,rr(-2,2),rr(2,4),rr(-2,2),0.6,1.6,0xeafff7,0.5,-8);
   if(AU.windGain)AU.windGain.gain.setTargetAtTime(AU.muted?0:clamp(Math.abs(shipS.spd)/26,0,1)*0.11,AU.ctx.currentTime,0.3);
+  if(AU.engineGain){const on=activeVessel==='boat';
+    AU.engineGain.gain.setTargetAtTime(AU.muted||!on?0:shipS.thrS*0.08,AU.ctx.currentTime,0.15);
+    if(AU.engineOsc)AU.engineOsc.frequency.setTargetAtTime(55+shipS.thrS*110,AU.ctx.currentTime,0.1);}
   AU.gullT-=dt;if(AU.gullT<0){AU.gullT=rr(9,22);sfx.gull();}}
 
-/* ============================== loop ============================== */
 const clock=new THREE.Clock();let T=0;
 let hudT=0,mmT=0,fpsT=0,fpsN=0,fpsAcc=0,lowStreak=0;
 const _v=new THREE.Vector3(),_v2=new THREE.Vector3();
@@ -1237,20 +1565,23 @@ function animate(){
   const dt=clamp(clock.getDelta(),0,0.05);T+=dt;
   seaMat.uniforms.uTime.value=T;
   if(state==='play'){if(!finished)elapsed+=dt;physics(dt,T);}
-  ship.grp.position.set(shipS.x,shipS.y,shipS.z);
-  ship.grp.rotation.set(shipS.roll,-shipS.th,shipS.pitch,'YXZ');
-  ship.rudM.rotation.y=-shipS.steer*0.5;
+  else if(state==='fishing')updFishing(dt);
+  const activeGrp=activeVessel==='junk'?ship.grp:boat.grp;
+  activeGrp.position.set(shipS.x,shipS.y,shipS.z);
+  activeGrp.rotation.set(shipS.roll,-shipS.th,shipS.pitch,'YXZ');
+  if(activeVessel==='junk'){
+    ship.rudM.rotation.y=-shipS.steer*0.5;
+    const wdiff=Math.cos(shipS.th-windDir),wf=0.55+0.65*(0.5+0.5*wdiff);
+    for(const S of[ship.sailM,ship.sailF]){
+      S.sg.scale.y=lerp(S.sg.scale.y,0.12+0.88*shipS.thrS,damp(3,dt));
+      S.sg.rotation.y=Math.sin(windDir-shipS.th)*0.3;
+      const belly=(0.3+0.7*wf*shipS.thrS);
+      for(let i=0;i<S.pp.count;i++)
+        S.pp.setZ(i,S.belly[i]*belly*(1+0.07*Math.sin(T*3.5+S.base[i*3+1]*1.3)));
+      S.pp.needsUpdate=true;}
+    ship.bundleM.visible=shipS.thrS<0.08;}
   blob.position.set(shipS.x+1.5,0.12,shipS.z+1);blob.rotation.y=-shipS.th;
   shipProxy.position.set(shipS.x,5,shipS.z);
-  const wdiff=Math.cos(shipS.th-windDir),wf=0.55+0.65*(0.5+0.5*wdiff);
-  for(const S of[ship.sailM,ship.sailF]){
-    S.sg.scale.y=lerp(S.sg.scale.y,0.12+0.88*shipS.thrS,damp(3,dt));
-    S.sg.rotation.y=Math.sin(windDir-shipS.th)*0.3;
-    const belly=(0.3+0.7*wf*shipS.thrS);
-    for(let i=0;i<S.pp.count;i++)
-      S.pp.setZ(i,S.belly[i]*belly*(1+0.07*Math.sin(T*3.5+S.base[i*3+1]*1.3)));
-    S.pp.needsUpdate=true;}
-  ship.bundleM.visible=shipS.thrS<0.08;
   for(const f of flags){const p=f.g.attributes.position;
     for(let i=0;i<p.count;i++){const x=f.base[i*3];
       p.setZ(i,Math.sin(x*3-T*7)*0.14*f.s*(x/(2.4*f.s)));}
@@ -1269,11 +1600,11 @@ function animate(){
     d.j.grp.position.set(x,waveH(x,z,T)*0.6,z);
     d.j.grp.rotation.y=-(d.a+(d.sp>0?Math.PI/2:-Math.PI/2));
     d.j.grp.rotation.z=Math.sin(T*0.8+d.a)*0.04;}
-  for(const c of cable.cabins){c.u=(c.u+dt*0.024*c.dir+1)%1;
+  for(const c of cable.cabins){c.u=(c.u+dt*0.018*c.dir+1)%1;
     c.curve.getPointAt(c.u,_v);c.m.position.copy(_v);c.m.rotation.z=Math.sin(T*1.3+c.u*20)*0.05;}
   if(wheel.rotor){wheel.rotor.rotation.x+=dt*0.14;
     for(const cab of wheel.cabins)cab.rotation.x=-wheel.rotor.rotation.x;}
-  for(const c of clouds){c.position.x+=dt*1.4;if(c.position.x>820)c.position.x=-820;}
+  for(const c of clouds){c.position.x+=dt*1.4;if(c.position.x>1400)c.position.x=-1100;}
   for(const b of birds){b.a+=b.sp*dt;
     const x=b.cx+Math.cos(b.a)*b.r,z=b.cz+Math.sin(b.a)*b.r;
     b.g.position.set(x,b.h+Math.sin(T*0.7+b.ph)*2,z);
@@ -1284,6 +1615,19 @@ function animate(){
     p.m.position.set(p.x,y,p.z);p.m.rotation.y=T*1.5+p.ph;
     p.halo.position.copy(p.m.position);
     const s=4.6+Math.sin(T*3+p.ph)*0.7;p.halo.scale.set(s,s,1);}
+  for(const zv of zoneVisuals){
+    const inZ=activeZone===zv.z;
+    zv.ring.material.opacity=(zv.z.cool>0?0.25:inZ?0.95:0.6)+Math.sin(T*3+zv.z.cx)*0.08;
+    const pl=1+Math.sin(T*2.5+zv.z.cz)*0.03;
+    zv.ring.scale.set(zv.z.rx*pl,1,zv.z.rz*pl);
+    zv.inner.material.opacity=inZ?0.16:0.07;}
+  if(fishJump.active){
+    fishJump.t+=dt/1.1;
+    if(fishJump.t>=1){fishJump.active=false;fishJumpMesh.visible=false;}
+    else{const t=fishJump.t,fx=Math.cos(fishJump.th),fz=Math.sin(fishJump.th);
+      fishJumpMesh.position.set(fishJump.x+fx*t*10,1+Math.sin(t*Math.PI)*5,fishJump.z+fz*t*10);
+      fishJumpMesh.rotation.set(0,-fishJump.th,-t*4,'YXZ');
+      fishJumpMesh.scale.setScalar(fishJump.s);}}
   const ringTarget=selected&&selected.rx?selected:(hovered&&hovered.rx?hovered:null);
   if(ringTarget&&ringTarget.id!=='ship'){hiRing.visible=true;
     hiRing.position.set(ringTarget.cx,0.3,ringTarget.cz);
@@ -1319,13 +1663,13 @@ function animate(){
     _v.copy(l.p).project(camera);
     const behind=_v.z>1||_v.z<-1;
     const d=camera.position.distanceTo(l.p);
-    if(behind||d>820||state==='intro'){l.el.style.display='none';continue;}
+    if(behind||d>1100||state==='intro'){l.el.style.display='none';continue;}
     l.el.style.display='flex';
     l.el.style.left=((_v.x*0.5+0.5)*innerWidth)+'px';
     l.el.style.top=((-_v.y*0.5+0.5)*innerHeight)+'px';
-    const s=clamp(1.25-d/900,0.7,1.1);
+    const s=clamp(1.25-d/1200,0.7,1.1);
     l.el.style.transform=`translate(-50%,-100%) scale(${s})`;
-    l.el.style.opacity=clamp(1.4-d/700,0.35,1);}
+    l.el.style.opacity=clamp(1.4-d/950,0.35,1);}
   const wdeg=Math.atan2(Math.cos(windDir),-Math.sin(windDir))*180/Math.PI;
   $('arrWind').setAttribute('transform',`rotate(${wdeg} 48 48)`);
   const sdeg=Math.atan2(Math.cos(shipS.th),-Math.sin(shipS.th))*180/Math.PI;
@@ -1336,20 +1680,19 @@ function animate(){
     $('thrFill').style.height=(shipS.thrS*100)+'%';
     $('timeVal').textContent=fmtTime(elapsed);
     $('windKn').textContent=Math.round(12+4*Math.sin(T*0.1))+' уз';
-    $('windHint').textContent=wdiff>0.5?'попутный ⛵':wdiff<-0.4?'в лоб 🐌':'боковой';
+    const wdiff=Math.cos(shipS.th-windDir);
+    $('windHint').textContent=activeVessel==='boat'?'мотор 🚤':wdiff>0.5?'попутный ⛵':wdiff<-0.4?'в лоб 🐌':'боковой';
     if(waypoint)$('wayDist').textContent=fmtDist(Math.hypot(waypoint.x-shipS.x,waypoint.z-shipS.z));
     if(selected&&$('drawer').classList.contains('open')){
-      let cx=selected.cx,cz=selected.cz;
-      if(selected.id==='ship'){cx=shipS.x;cz=shipS.z;}
-      const d=Math.hypot(cx-shipS.x,cz-shipS.z);
+      const d=Math.hypot(selected.cx-shipS.x,selected.cz-shipS.z);
       $('dStatus').innerHTML=selected.id==='ship'?'⛵ Вы на борту · '+selected.coords:
         (selected.discovered||selected.id==='port'?'✓ ':'⛵ ')+`До вас ≈ <b>${fmtDist(d)}</b> · ${selected.coords}`;}}
   mmT+=dt;if(state!=='intro'&&mmT>1/30){mmT=0;drawMM(T);}
   fpsAcc+=dt;fpsN++;fpsT+=dt;
   if(fpsT>=0.5){const fps=Math.round(fpsN/fpsAcc);fpsT=0;fpsN=0;fpsAcc=0;
     $('fpsVal').textContent=fps;
-    if(quality==='high'&&T>8&&fps<34){lowStreak+=0.5;
-      if(lowStreak>=2.5&&!autoDropped){autoDropped=true;setQuality('low');toast('Слабый GPU — включён экономный режим моря','','⚙️');}}
+    if(SETTINGS.quality==='high'&&T>8&&fps<34){lowStreak+=0.5;
+      if(lowStreak>=2.5&&!autoDropped){autoDropped=true;SETTINGS.quality='medium';applySettings();toast('Слабый GPU — снижено качество моря','','⚙️');}}
     else lowStreak=0;}
   renderer.render(scene,camera);}
 addEventListener('resize',()=>{
